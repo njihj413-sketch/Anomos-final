@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anomos</title>
+<meta name="theme-color" content="#050505"><meta name="description" content="Anomos: даалгавраа биелүүлбэл шагнал, биелүүлэхгүй бол шийтгэл.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Manrope:wght@400;600;800&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
+
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#050505}
+body{margin:0;color:#f4f4f4;font-family:'Manrope','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45;
+background:radial-gradient(900px 500px at 50% -10%,rgba(255,255,255,.13),transparent 60%),radial-gradient(600px 400px at 100% 100%,rgba(255,255,255,.05),transparent 60%),#050505;min-height:100vh}
+.w{max-width:560px;margin:auto;padding:22px 16px 120px}
+h1,h2,.serif{font-family:'Cormorant Garamond','Playfair Display',Georgia,serif;font-style:italic;font-weight:600;letter-spacing:.2px}
+h1{font-size:44px;line-height:1;margin:6px 0 4px}
+h2{font-size:26px;margin:26px 2px 12px}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8a8a8a}
+.m{color:#8f8f8f;font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.chip{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 6px}
+.hero h1{font-size:40px}
+.ring{position:relative;width:84px;height:84px;flex:none}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bg{stroke:rgba(255,255,255,.12)}.ring .fg{stroke:#fff;stroke-linecap:round;transition:stroke-dasharray .8s ease;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.c{position:relative;border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:24px;padding:18px;margin-bottom:14px;backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.5);animation:up .5s ease both}
+.c:hover{border-color:rgba(255,255,255,.3)}
+.c.done{opacity:.5}.c.bad{border-style:dashed;opacity:.55}
+.c.inv{background:#f4f4f4;color:#050505}.c.inv .m{color:#555}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.t{font-size:17px;font-weight:700;margin:10px 0 6px;line-height:1.35}
+.tag{display:inline-block;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;margin:0 5px 4px 0;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#cfcfcf}
+.badge{display:inline-block;border-radius:99px;padding:3px 11px;font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;background:#fff;color:#000;box-shadow:0 0 18px rgba(255,255,255,.35)}
+.badge.g{background:transparent;color:#bbb;border:1px solid #555;box-shadow:none}
+input,select{width:100%;background:rgba(255,255,255,.05);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;margin:5px 0;font:inherit;outline:0}
+input:focus,select:focus{border-color:#fff;background:rgba(255,255,255,.09)}
+select option{background:#111}
+input[type=checkbox]{width:auto;margin-right:8px;accent-color:#fff}
+label{display:block;margin:6px 0;color:#ddd}
+button{background:#fff;color:#000;border:1px solid #fff;border-radius:99px;padding:11px 20px;font:inherit;font-weight:800;cursor:pointer;margin:6px 6px 2px 0;letter-spacing:.3px;transition:.2s;box-shadow:0 0 24px rgba(255,255,255,.18)}
+button:hover{transform:translateY(-1px);box-shadow:0 0 34px rgba(255,255,255,.35)}
+button.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);box-shadow:none}
+button.o:hover{background:rgba(255,255,255,.1)}
+button.wide{width:100%;padding:15px;font-size:15px}
+details summary{cursor:pointer;color:#aaa;font-size:12px;letter-spacing:1px;margin-top:8px;list-style:none}
+details summary::before{content:'+  '}details[open] summary::before{content:'−  '}
+.prog{height:5px;background:rgba(255,255,255,.12);border-radius:9px;margin:10px 0 6px;overflow:hidden}
+.prog i{display:block;height:100%;background:#fff;border-radius:9px;box-shadow:0 0 12px #fff;transition:width .8s}
+nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));display:flex;background:rgba(18,18,18,.78);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:6px;z-index:5;box-shadow:0 10px 50px rgba(0,0,0,.8)}
+nav button{flex:1;margin:0;background:transparent;color:#888;border:0;border-radius:99px;padding:8px 2px;font-size:9px;letter-spacing:.5px;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.on{background:#fff;color:#000;box-shadow:0 0 22px rgba(255,255,255,.4)}
+nav svg,.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#000;padding:13px 20px;border-radius:99px;display:none;max-width:92%;z-index:9;font-weight:800;box-shadow:0 0 40px rgba(255,255,255,.5);text-align:center}
+#off{position:fixed;inset:0;background:#000;display:none;z-index:99;align-items:center;justify-content:center;text-align:center;padding:30px}
+.q{margin:12px 0;padding:14px;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.03)}
+.scale{display:flex;gap:6px;margin-top:10px}.scale label{flex:1;margin:0}
+.scale input{display:none}.scale span{display:block;text-align:center;padding:9px 0;border:1px solid rgba(255,255,255,.2);border-radius:99px;cursor:pointer}
+.scale input:checked+span{background:#fff;color:#000;font-weight:800;box-shadow:0 0 16px rgba(255,255,255,.5)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:4px;font-size:20px;text-align:center;border:1px dashed rgba(255,255,255,.35);border-radius:16px;padding:12px;margin:8px 0}
+
+.sec{display:flex;align-items:center;gap:10px;margin:24px 2px 12px;font-size:11px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
+.sec i{flex:1;height:1px;background:rgba(255,255,255,.2)}.sec.soft{color:#8a8a8a}.sec b{font-weight:800}
+.c.pun{border-color:rgba(255,255,255,.55);background:linear-gradient(160deg,rgba(255,255,255,.15),rgba(255,255,255,.03));box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 10px 40px rgba(0,0,0,.6)}
+.c.pun::before{content:'';position:absolute;left:0;top:18px;bottom:18px;width:3px;background:#fff;border-radius:3px;box-shadow:0 0 14px #fff}
+.c.soft{border-style:dashed;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.025);box-shadow:none}
+.risk{display:flex;align-items:center;gap:8px;margin-top:10px;padding:9px 13px;border-radius:14px;background:#fff;color:#000;font-weight:800;font-size:12px}
+.risk svg{stroke:#000;flex:none}
+.safe{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#9a9a9a}
+.safe svg{flex:none}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.chip.solid{background:#fff;color:#000}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+.tile{border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:12px 8px;text-align:center;background:rgba(255,255,255,.04)}
+.tile b{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;line-height:1.1}.tile span{font-size:10px;color:#999;letter-spacing:1px}
+.bars .r1{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px}.bars .r1 span{width:92px;color:#bbb}.bars .prog{flex:1;margin:0}
+.tree{position:relative;padding:6px 0 10px;margin-top:10px}
+.trunk{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(#fff,rgba(255,255,255,.08));box-shadow:0 0 14px rgba(255,255,255,.5)}
+.root{position:relative;width:96px;height:96px;margin:0 auto 22px;border-radius:50%;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(255,255,255,.5);z-index:1}
+.root b{font-size:30px;line-height:1}.root span{font-size:10px;font-weight:800;letter-spacing:1px}
+.branch{position:relative;width:calc(50% - 22px);margin-bottom:22px}
+.branch.l{margin-right:auto;text-align:right}.branch.r{margin-left:auto}
+.branch::before{content:'';position:absolute;top:16px;width:22px;height:2px;background:rgba(255,255,255,.55)}
+.branch.l::before{right:-22px}.branch.r::before{left:-22px}
+.branch::after{content:'';position:absolute;top:11px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.branch.l::after{right:-28px}.branch.r::after{left:-28px}
+.bh{display:inline-flex;align-items:center;gap:8px;border:1px solid #fff;border-radius:99px;padding:5px 12px;font-weight:800;font-size:12px;background:#000}
+.bh span{background:#fff;color:#000;border-radius:99px;padding:0 7px;font-size:11px}
+.twigs{margin-top:8px;padding:0 10px}.branch.l .twigs{border-right:1px solid rgba(255,255,255,.25)}.branch.r .twigs{border-left:1px solid rgba(255,255,255,.25)}
+.nd{position:relative;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:6px 9px;margin:6px 0;font-size:11px;color:#777;background:rgba(255,255,255,.02)}
+.nd .prog{height:3px;margin:5px 0 0}.nd em{font-style:normal;font-weight:800;margin-left:6px}
+.nd.mid{color:#ccc;border-color:rgba(255,255,255,.3)}
+.nd.on{color:#000;background:#fff;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.45)}.nd.on .prog{background:rgba(0,0,0,.2)}.nd.on .prog i{background:#000;box-shadow:none}
+.days{display:flex;gap:4px;margin:6px 0}.days label{flex:1;margin:0}.days input{display:none}.days span{display:block;text-align:center;padding:8px 0;border:1px solid rgba(255,255,255,.2);border-radius:12px;font-size:11px;cursor:pointer}.days input:checked+span{background:#fff;color:#000;font-weight:800}
+
+.scale.big span{padding:16px 0;font-size:20px;font-family:'Cormorant Garamond',serif;font-style:italic}
+.scale.big{gap:8px;margin:18px 0 8px}
+#toast button{margin:0 0 0 10px}
+.top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.chart{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.chart .col{flex:1;text-align:center;font-size:10px;color:#999}
+.stack{display:flex;flex-direction:column-reverse;border-bottom:1px solid rgba(255,255,255,.25)}.stack .d{display:block;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.5);border-radius:4px 4px 0 0}.stack .f{display:block;border:1px dashed #888;border-radius:4px 4px 0 0}
+.col b{display:block;color:#ddd;font-size:11px}
+.hrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.mk{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;border:1px solid #666;color:#999}
+.mk.d{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.5)}.mk.f{border-style:dashed;color:#ddd}
+.fl{display:flex;gap:6px;margin:12px 0}.fl button{margin:0;padding:8px 14px;font-size:12px}
+#upd2{position:fixed;left:50%;bottom:196px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));z-index:8;display:none}
+#upd{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(520px,calc(100% - 24px));z-index:8;display:none}
+</style></head><body>
+<div id="off"><div><h1>Холболт алга</h1><p class="m">Энэ аппыг ашиглахад интернэт холболт шаардлагатай.<br>Холболтоо сэргээгээд үргэлжлүүлнэ үү.</p></div></div>
+<div id="toast"></div><div id="upd"></div><div id="upd2"></div><div class="w" id="app"></div>
+<script>
+
+const PC=[
+["Бие",10,0,["{n} удаа суниалт хий","{n} удаа тулах (push-up) хий","{n} удаа үсрэлт (jumping jack) хий","{n} секунд планк барь","{n} удаа алхан суниалт (lunge) хий","{n} удаа биеэ өргөх (sit-up) хий","{n} секунд ханан дээр түшиж суу","{n} удаа бурпи хий","нэг хөл дээрээ {n} секунд зогс (хөл тус бүр)","{n} удаа өсгийгөө өргөх дасгал хий"]],
+["Оюун",1,1,["{n} минут чимээгүй бясалга","{n} минут дөрвөлжин амьсгал хий","{n} минут дэлгэцгүй чимээгүй суу","{n} минут цонхоор ширтэж 5 зүйл тэмдэглэ","{n} минут биеийн скан (body scan) хий","{n} минут өдрийн тэмдэглэл бич","{n} минут анхааралтайгаар удаан алх","{n} минут амьсгалаа тоол","10 санаа зовнилоо бичээд {n} минут удаан амьсгал ав","{n} минут бүрэн нам гүм суу"]],
+["Гэр",5,0,["{n} минут гал тогоогоо цэвэрлэ","{n} минут аяга таваг угааж ширээгээ арч","{n} минут шал шүүрдэ эсвэл тоос сорт","{n} минут ширээгээ эмхлэ","{n} минут хувцас эвхэ","{n} минут угаалгын өрөө цэвэрлэ","{n} минут нэг шургуулгаа эмхлэ","{n} минут хогоо гаргаж орчноо цэгцэл","{n} минут хаалганы бариул, унтраалга арч","{n} минут тавиурын тоосыг арч"]],
+["Дижитал",10,0,["утсаа өөр өрөөнд {n} минут үлдээ","{n} минут нийгмийн сүлжээ болон сонгосон апп-уудыг хориглох","утсаа {n} минут хар цагаан горимд тавь","хэрэггүй {n} зураг эсвэл файл устга","{n} минут хэрэггүй мэдээллийн захидлын бүртгэлээ цуцал","{n} минут бүх мэдэгдлийг хаа","{n} минут ямар ч дэлгэц бүү хар","{n} минут сонгосон апп-уудыг бүрэн хориглох","{n} минут уншаагүй имэйлээ цэвэрлэ","{n} минут файлуудаа эмхлэ"]],
+["Нийгэм",1,0,["{n} хүнд талархлын мессеж илгээ","төрөл садандаа {n} минут залгаж сайн сонс","хуучин найздаа {n} мессеж бичиж сайн байгаа эсэхийг асуу","{n} хүнд чин сэтгэлээсээ сайхан үг хэл","{n} хөрш эсвэл хамт олондоо мэндчил","найздаа {n} мөр урам өгсөн үг бич","{n} хүнээс өдөр хэрхэн өнгөрснийг асуу","хэн нэгэнд уучлалт хүсэх шаардлагатай бол хүс, мөн {n} эелдэг үг хэл","{n} хүнд ашигтай зөвлөгөө хуваалц","{n} хүнийг богино алхалт эсвэл дуудлагад урь"]],
+["Бүтээл",2,2,["өнөөдрийн тухай {n} өгүүлбэр бич","{n} минут зур","{n} мөр шүлэг зохио","өдөр тутмын {n} эд зүйлийн ноорог зур","шинэ аппын {n} санаа гарга","өгүүллэгийн {n} мөр бич","сонирхолтой хэлбэртэй {n} зураг ав","ирээдүйн өөртөө {n} мөр захиа бич","{n} минут чөлөөтэй бич","{n} хошин үг зохио"]],
+["Сайхан сэтгэл",1,0,["бусдад {n} жижиг тусламж үзүүл","хэрэггүй {n} зүйлээ бусдад өг","{n} хог түүж ав","{n} эерэг тэмдэглэл үлдээ","хэн нэгний ажилд {n} минут тус болох","{n} танихгүй хүнд эелдгээр сайхан үг хэл","{n} хүнд цай чанаж өг","{n} талархлын сэтгэгдэл үлдээ","өнөөдөр {n} хүнд эхэлж явахыг нь зөвшөөр","гэр бүлийнхээ хүнд {n} минут тусал"]],
+["Тэсвэр",10,0,["{n} секунд хүйтэн усаар шүршүүрт ор","{n} секунд дараалалд утасгүй зогс","{n} секунд мөс атга","{n} секунд шалан дээр суу","{n} секунд гадаа цэвэр агаарт гар","{n} секунд гараа дээш өргөж бай","{n} секунд нүүрээ хүйтэн усаар зайл","{n} секунд налалгүй шулуун зогс","{n} секунд гүн суниалтад бай","{n} секунд сунгах дасгал хий"]],
+["Сурлага",3,2,["{n} минут шинэ зүйл сур","номоос {n} хуудас унш","{n} шинэ үг цээжил","{n} минут боловсролын видео үз","нэг нийтлэлийг {n} мөрөөр товчил","{n} минут ур чадвараа дадлагажуул","{n} минут оньсого бод","{n} минут тэмдэглэлээ давт","{n} минут хэн нэгэнд ойлголт тайлбарла","хариулт хайж буй {n} асуулт бич"]],
+["Эмх цэгц",1,2,["{n} зүйлийг байранд нь тавь","{n} гадаргуугаас эд зүйлсийг зайлуул","маргаашийн төлөвлөгөөг {n} цэгээр бич","{n} цаас ангил","долоо хоногийн {n} тэргүүлэх ажлаа тогтоо","хуучин {n} ажлаа жагсаалтаас хас","{n} аппаа хавтсанд ангил","маргаашид {n} зүйл бэлд","{n} зүйлтэй жагсаалт бичиж эхнийхийг нь хий","төсвийнхөө {n} мөрийг хянаж үз"]]
+];
+const T=[
+["Анхаарал","Гүнзгий ажил","25 минут тасалдалгүйгээр нэг чухал зүйл дээр ажилла",0,2],
+["Анхаарал","Нэг ажилд төвлөрөх","Нэгээс бусад бүх табаа хаагаад нэг жижиг ажлыг дуусга",1,1],
+["Анхаарал","Цагийн хуваарь","Дараагийн 2 цагаа 30 минутын блок болгон төлөвлөж, эхний блокоо дуусга",0,2],
+["Анхаарал","Анхаарал сарниулагчаас хол байх","Утсаа 45 минут гараас хол байлга",0,3],
+["Анхаарал","Эхлэх хүч","Зайлсхийж яваа ажлаа эхлээд 10 минут хий",0,2],
+["Анхаарал","Эргэцүүлэл","Өнөөдөр дуусгасан 3 зүйлээ бич",1,1],
+["Бие","Хүч","3 багц тулах (push-up) хий, хэцүү бол өвдөг дээрээс",0,2],
+["Бие","Тэсвэр хатуужил","20 минут хурдтай алх эсвэл гүй",0,2],
+["Бие","Уян хатан байдал","Бүх биеэ 8 минут сунга",1,1],
+["Бие","Ус уух","Одоо нэг стакан ус уугаад орой дахиад нэг стакан уу",1,1],
+["Бие","Хэвлийн хүч","Планкийг аль болох удаан барь, 3 удаа",0,3],
+["Бие","Нойрны дэг","Өнөө шөнө унтахаасаа 30 минутын өмнө дэлгэцээ тавь",0,2],
+["Тайван","Амьсгал","5 минут удаан амьсгал ав: 4 секунд аваад 6 секунд гарга",1,1],
+["Тайван","Анхааралтай хооллох","Өнөөдөр нэг хоолоо дэлгэцгүй ид",0,2],
+["Тайван","Талархал","Талархаж буй 3 зүйлээ яагаад гэдгийн хамт бич",1,1],
+["Тайван","Сэтгэл хөдлөлөө мэдрэх","Одоо ямар сэтгэгдэлтэй байгаагаа нэрлээд, яагаад гэдгийг нэг өгүүлбэрээр бич",1,1],
+["Тайван","Тэвчээр","Уурлуулсан зүйлд хариу үйлдэл үзүүлэхээсээ өмнө 10 минут хүл",0,2],
+["Тайван","Дижитал амралт","60 минут нийгмийн сүлжээгүй бай",0,3],
+["Нийгэм","Холбоо","Удаан ярьж чадаагүй найздаа мессеж бич",0,2],
+["Нийгэм","Талархал илэрхийлэх","Хэн нэгэнд чин сэтгэлээсээ, тодорхой талархал илэрхийл",1,1],
+["Нийгэм","Сонсох чадвар","10 минут голдуу асуулт асууж ярилц",0,2],
+["Нийгэм","Зориг","Шинэ хүнтэй мэндэлж, танилц",0,2],
+["Нийгэм","Өрөвдөх сэтгэл","Гэр бүлийн гишүүнээсээ өдрийн байдлыг асууж, анхааралтай сонс",1,1],
+["Нийгэм","Өгөөмөр зан","Хэн нэгэнд хүсээгүй ч тус болох нэг зүйл хий",0,2],
+["Бүтээл","Бичих","Дуртай сэдвээрээ 150 үг бич",0,2],
+["Бүтээл","Зураг зурах","Урдах зүйлээ 10 минут зур",1,1],
+["Бүтээл","Санаа гаргах","Жижиг төслийн 10 санаа бич",0,2],
+["Бүтээл","Өгүүлэх чадвар","Өдрийн тухай 1 минутын түүхийг чангаар ярь",1,1],
+["Бүтээл","Загварчлал","Өдөр тутам хэрэглэдэг нэг эд зүйлийн сайжруулсан загварыг зур",0,3],
+["Бүтээл","Хөгжмийн мэдрэмж","Нэг цомог эсвэл урт хөгжмийг өөр юм хийлгүй дуустал нь сонс",0,2],
+["Гэр","Цэвэрлэгээ","Гэрийнхээ нэг хэсгийг 15 минут цэвэрлэ",0,2],
+["Гэр","Хоол хийх","Энгийн нэг хоолыг эхнээс нь хий",0,2],
+["Гэр","Угаалга","Нэг даац хувцас угаа, хатаа эсвэл эвхэ",0,2],
+["Гэр","Хог хаях","Хэрэггүй 10 зүйлээ хая эсвэл хандивла",0,3],
+["Гэр","Ор засах","Орноо засаад дэргэдэх ширээгээ цэвэрлэ",1,1],
+["Гэр","Засвар","Гэрийн жижиг эвдэрсэн нэг зүйлийг засах эсвэл солих",0,3],
+["Сурлага","Унших","Номоос 15 хуудас унш",0,2],
+["Сурлага","Хэл","Сурч буй хэлнийхээ 10 шинэ үгийг сур",0,2],
+["Сурлага","Сониуч зан","Сонирхсон зүйлээ хайж, 3 мөрөөр товчил",1,1],
+["Сурлага","Ой тогтоолт","Богино шүлэг эсвэл 7 зүйлтэй жагсаалтыг цээжил",0,3],
+["Сурлага","Ур чадвар","Сайжруулахыг хүссэн ур чадвараа 20 минут дадлагажуул",0,2],
+["Сурлага","Заах чадвар","Сурсан зүйлээ өөр хүнд тайлбарла",0,2],
+["Эмх цэгц","Төлөвлөлт","Маргаашийн 3 тэргүүлэх ажлаа бич",1,1],
+["Эмх цэгц","Төсөв","Өнөөдрийн бүх зардлаа бүртгэ",0,2],
+["Эмх цэгц","Дижитал цэвэрлэгээ","Хэрэггүй 30 зураг, файл эсвэл имэйлээ устга",0,2],
+["Эмх цэгц","Цагийн мэдрэмж","3 цагийн хугацаанд цагаа хэрхэн зарцуулснаа тэмдэглэ",0,3],
+["Эмх цэгц","Дадал хэвшил","Өглөөний дэг жаягаа өчигдөртэй ижил дарааллаар хий",0,2],
+["Эмх цэгц","Бэлтгэл","Цүнхээ багла, маргаашийн хувцсаа бэлд",1,1]
+];
+const QS=[
+["Уйтгартай болсон ч эхэлсэн ажлаа дуусгадаг.","C"],
+["Ажлаа сүүлийн мөчид хүртэл хойш тавьдаг.","P"],
+["Би бусдаас илүү түгшдэг, стресстдэг.","N"],
+["Хүмүүстэй хамт байх надад эрч хүч өгдөг.","E"],
+["Шинэ санаа, шинэ туршлагыг туршиж үзэх надад таалагддаг.","O"],
+["Би өөрийн орчин, хуваарьаа эмх цэгцтэй байлгадаг.","C"],
+["Утас болон бусад сатаарлыг эсэргүүцэхэд надад хэцүү.","D"],
+["Дарамттай үед би тайван байж чаддаг.","K"],
+["Хэн нэгэн надаас хүлээж байвал би ажлаа илүү сайн гүйцэтгэдэг.","A"],
+["Биеээ хөдөлгөсний дараа би өөрийгөө илүү сайн мэдэрдэг.","B"],
+["Юм бүтээх, зохион бүтээх надад таалагддаг.","R"],
+["Хүнтэй яриа өрнүүлэх надад амархан.","E"],
+["Алдахаас айхаас илүү шагнал намайг хөдөлгөдөг.","W"]
+];
+
+const XPV=[0,10,20,35],CNV=[0,5,10,20];
+const SKILLS=[...new Set(T.map(t=>t[1]))];
+const IC={"hist":'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',"light":'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l8-8"/>',"today": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12l3 3 5-6\"/>", "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"13\" rx=\"3\"/><path d=\"M16 12.5h5\"/>", "skills": "<path d=\"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z\"/>", "crew": "<circle cx=\"9\" cy=\"9\" r=\"3\"/><circle cx=\"17\" cy=\"10\" r=\"2.5\"/><path d=\"M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4\"/>", "pen": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18v.5\"/>", "set": "<path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/>"};
+const svg=k=>'<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const todayK=()=>new Date().toLocaleDateString('en-CA');
+const mins=s=>{const[a,b]=s.split(':');return +a*60+ +b};
+const nowM=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const p2=n=>String(n).padStart(2,'0');
+const fmtDT=ms=>{const d=new Date(ms);return (d.getMonth()+1)+'-р сарын '+d.getDate()+', '+p2(d.getHours())+':'+p2(d.getMinutes())};
+const WD=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+const dateLabel=()=>{const d=new Date();return WD[d.getDay()]+' гараг, '+(d.getMonth()+1)+'-р сарын '+d.getDate()};
+function rng(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++){h=Math.imul(h^seed.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',4200)}
+
+let db={users:{},session:null,profiles:{}};
+function toastAct(m,label,fn){const t=$('#toast');t.textContent=m;const b=document.createElement('button');b.textContent=label;b.style.cssText='background:#000;color:#fff;padding:5px 14px;box-shadow:none';b.onclick=()=>{clearTimeout(toast.t);t.style.display='none';fn()};t.appendChild(b);t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',9000)}
+let ready=false,tab='today',saveT=null,authFail='',quizAns=[],quizName=null,quizStep=0;
+const APP_VERSION='1.0.5',SHARE_URL='https://YOUR_DOMAIN/anomos/';
+const CHANGELOG=[['1.0.5',["Апп доторх шинэчлэлт: шинэ APK-г апп дотроос татаж суулгана", "Анхаар: энэ хувилбарыг нэг удаа гараар суулгана, дараагийн APK шинэчлэлт апп доторх товчоор"]],['1.0.4',["Оношилгооны хэсэг нэмэгдсэн: Тохиргоо → Оношилгоо (алдаа, төхөөрөмжийн мэдээлэл хуулах)"]],['1.0.3',["Гол алдаа засагдсан: мэдэгдлийн (toast) функц ажиллахгүй байсан тул даалгавар нэмэх, барьцаа, баталгаа зэрэг үйлдлүүд тасалддаг байсан", "Автомат туршилт нэмэгдсэн (tests/e2e_smoke.py)"]],['1.0.2',["Мэдэгдэл даалгавар дууссаны дараа автоматаар арилна", "Зураг авах, сонгох Android дээр ажиллана", "Өөрийн даалгавар нэмэх форм: цаг автоматаар бөглөгдөнө, алдааг формдоо харуулна"]],['1.0.1',['Автомат шинэчлэлт: шинэ хувилбар гармагц суулгасан апп бүр мэдэгдэж шинэчлэгдэнэ','Android апп вэб хувилбарыг шууд ачаалдаг тул шинэ APK дахин түгээх шаардлагагүй']],['1.0.0',['Хувийн бүртгэл ба зочин горим','Өгөгдлийн нөөцлөлт, сэргээлт','Апп хориглох шийтгэл (Android апп)','Утсанд суулгах, найздаа түгээх','Зурган баталгаа, түүх, чадварын мод, барьцаа ба зээл']]];
+let latestInfo=null,apkInfo=null,addErr='',updateReady=false,reloading=false,needLogin=false,authMode='login',swReg=null,installEv=null,showApps=false,histFilter='all',showLog=false,showDone=false,addOpen=false,af={title:'',mode:'once',days:[1,2,3,4,5,6,0],start:'09:00',end:'21:00',skill:'',diff:2,pun:false};
+const helpOn=u=>u.settings.showHelp!==false;
+const U=()=>db.users[db.session];
+const P=e=>db.profiles[e]||null;
+const nameOf=e=>(P(e)&&P(e).name)||e||'';
+const save=()=>{if(!U())return;clearTimeout(saveT);saveT=setTimeout(pushState,600)};
+async function pushState(){const u=U();if(!u)return;try{await FB.saveState(u.email,u);await FB.saveProfile(u.email,{email:u.email,name:u.name||'',ownedBy:u.ownedBy||'',debts:u.debts.filter(g=>!g.paid).map(g=>({id:g.id,amt:g.amt}))})}catch(e){toast('Хадгалж чадсангүй: '+e.message)}}
+const watching=new Set();
+function watchFriend(e){if(watching.has(e))return;watching.add(e);FB.watchProfile(e,(k,p)=>{db.profiles[k]=p;softRender()})}
+function softRender(){const f=document.activeElement;if(f&&['INPUT','SELECT'].includes(f.tagName))return;if(!U()||!U().w||!U().name||addOpen)return;render()}
+function newState(code){return{email:code,name:'',coins:50,skills:{},punLevel:1,debts:[],tasks:{},pun:[],inbox:[],friends:[],ownerOf:[],ownedBy:null,log:[],w:null,seen:[],later:[],habits:[],missed:[],retry:[],
+ settings:{notif:false,preview:false,slots:[['08:00','11:00'],['12:00','15:00'],['16:00','19:00'],['20:00','23:00']]}}}
+window.onNeedLogin=()=>{needLogin=true;ready=true;render()};
+window.onAuthChange=async(code,gname,acct)=>{
+ try{
+  let st=await FB.loadState(code);if(!st)st=newState(code);if(!st.name&&gname)st.name=gname;st.acct=acct||null;st.blockApps=st.blockApps||[];
+  st.seen=st.seen||[];st.later=st.later||[];st.habits=st.habits||[];st.missed=st.missed||[];st.retry=st.retry||[];db.users[code]=st;db.session=code;
+  st.friends.forEach(watchFriend);FB.watchInbox(code,onIncoming);
+  ready=true;save();render();
+ }catch(err){ready=true;authFail=err.message;render()}
+};
+window.onAuthError=e=>{ready=true;authFail=e.code||e.message;render()};
+function onIncoming(id,m){
+ const u=U();if(!u)return;
+ if(!u.seen.includes(id)){
+  u.seen.push(id);u.seen=u.seen.slice(-200);
+  switch(m.type){
+   case'friend':if(!u.friends.includes(m.from)){u.friends.push(m.from);watchFriend(m.from)}break;
+   case'bond_ok':if(!u.ownerOf.includes(m.from)){u.ownerOf.push(m.from);watchFriend(m.from)}break;
+   case'free':u.ownerOf=u.ownerOf.filter(x=>x!=m.from);break;
+   case'release':u.ownedBy=null;u.debts.forEach(g=>{if(g.why.startsWith('Боолчлолын'))g.paid=true});break;
+   case'paid':{const g=u.debts.find(x=>x.id==m.debtId);if(g)g.paid=true;break}
+   case'task':if(u.w)ensureDay(u).push(m.task);else u.later.push(m.task);break;
+   case'pun':u.pun.unshift(m.pun);break;
+  }
+  u.inbox.unshift({id,type:m.type=='bond'?'bond':'info',text:m.text||'',from:m.from,read:false,t:m.t||Date.now()});
+  u.inbox=u.inbox.slice(0,60);save();softRender();
+ }
+ FB.ackInbox(u.email,id).catch(()=>{});
+}
+function inbox(to,type,text,extra){FB.send(to,Object.assign({type,text,from:db.session},extra||{})).catch(e=>toast('Илгээж чадсангүй: '+e.message))}
+
+function punText(level,k){const c=PC[Math.floor(k/10)];return c[3][k%10].replace('{n}',c[1]*level+c[2])}
+function pickPun(level,seed){const k=Math.floor(rng(seed)()*100),c=PC[Math.floor(k/10)];return{id:(level-1)*100+k+1,level,text:punText(level,k),cat:c[0],block:(Math.floor(k/10)==3&&(k%10==1||k%10==7))?c[1]*level+c[2]:0}}
+function calcW(ans){
+ const s={};QS.forEach((q,i)=>{s[q[1]]=(s[q[1]]||0)+(ans[i]-3)/2});const g=k=>s[k]||0;
+ const w={'Анхаарал':1+.6*g('P')+.6*g('D')-.3*g('C'),'Бие':1+.5*g('B')+.3*g('D'),'Тайван':1+.7*g('N')-.5*g('K'),'Нийгэм':1+.4*g('A')-.4*g('E'),
+ 'Бүтээл':1+.6*g('R')+.4*g('O'),'Гэр':1-.5*g('C'),'Сурлага':1+.5*g('O'),'Эмх цэгц':1-.5*g('C')+.2*g('P')};
+ for(const k in w)w[k]=Math.max(.3,w[k]);return w;
+}
+function genDay(u,d){
+ const r=rng(u.email+d),cats=[...new Set(T.map(t=>t[0]))];let pool=cats.slice(),ch=[];
+ for(let i=0;i<4;i++){
+  const tot=pool.reduce((a,c)=>a+(u.w[c]||1),0);let x=r()*tot,pick=pool[0];
+  for(const c of pool){x-=(u.w[c]||1);if(x<=0){pick=c;break}}
+  pool=pool.filter(c=>c!=pick);const o=T.filter(t=>t[0]==pick);ch.push(o[Math.floor(r()*o.length)]);
+ }
+ if(!ch.some(t=>t[3])){const l=T.filter(t=>t[3]&&!ch.some(c=>c[0]==t[0]));ch[3]=l[Math.floor(r()*l.length)]}
+ return ch.map((t,i)=>({id:uid(),cat:t[0],skill:t[1],title:t[2],light:!!t[3],diff:t[4],start:u.settings.slots[i][0],end:u.settings.slots[i][1],stake:0,status:'pending',src:'self'}));
+}
+function ensureDay(u){const d=todayK();if(!u.tasks[d]){const day=u.tasks[d]=genDay(u,d);const wd=new Date().getDay();(u.habits||[]).filter(x=>x.days.includes(wd)).forEach(x=>day.push(habitTask(x)));
+ u.retry=u.retry||[];const take=u.retry.filter(x=>x.from<d).sort((a,b)=>(a.kind=='done'?1:0)-(b.kind=='done'?1:0)).slice(0,3);
+ take.forEach(x=>{if(!day.some(t=>t.title==x.title))day.push(Object.assign({},x,{id:uid(),stake:0,status:'pending',retry:1,from:undefined}))});
+ u.retry=u.retry.filter(x=>!take.includes(x))}return u.tasks[d]}
+function winState(t,d){
+ if(d<todayK())return'ended';if(d>todayK())return'upcoming';
+ if(U().settings.preview&&t.src=='self'&&nowM()<=mins(t.end))return'open';
+ const n=nowM();return n<mins(t.start)?'upcoming':n>mins(t.end)?'ended':'open';
+}
+function log(u,m){u.log.unshift(fmtDT(Date.now())+'  '+m);u.log=u.log.slice(0,40)}
+
+function addXP(u,skill,xp){
+ const b=Math.floor((u.skills[skill]||0)/100);u.skills[skill]=(u.skills[skill]||0)+xp;const a=Math.floor(u.skills[skill]/100);
+ if(a>b){u.coins+=25;toast('ЧАДВАР НЭМЭГДЛЭЭ: '+skill+' · '+a+'-р түвшин (+25 зоос)');log(u,'Чадвар нэмэгдсэн: '+skill+' '+a+'-р түвшин')}
+}
+function completeTask(id){
+ const u=U(),d=todayK(),t=(u.tasks[d]||[]).find(x=>x.id==id);
+ if(!t||t.status!='pending'||winState(t,d)!='open')return toast('Энэ даалгавар одоо нээлттэй биш байна.');
+ const m=t.mult||1,c0=Math.floor(CNV[t.diff]*m),xp=Math.floor(XPV[t.diff]*m),snap=JSON.stringify({coins:u.coins,skills:u.skills});
+ closeNotif(t);t.status='done';if(!t.hid&&t.src=='self')queueAgain(u,t,'done');const gain=c0+(t.stake?Math.floor(t.stake*1.5):0);t.gain=gain;t.xpg=xp;
+ u.coins+=gain;addXP(u,t.skill,xp);log(u,'Биелүүлсэн: '+t.title+' (+'+gain+' зоос)');save();render();
+ toastAct('Гайхалтай! +'+gain+' зоос, +'+xp+' XP','Буцаах',()=>undoDone(id,snap));
+}
+function undoDone(id){reopenTask(id)}
+function toggleDone(){showDone=!showDone;render()}
+function reopenTask(id){
+ const u=U(),d=todayK(),t=(u.tasks[d]||[]).find(x=>x.id==id);
+ if(!t||t.status!='done')return;
+ if(winState(t,d)=='ended')return toast('Цагийн цонх хаагдсан тул буцаах боломжгүй.');
+ const g=t.gain||0,x=t.xpg||0,b=Math.floor((u.skills[t.skill]||0)/100);
+ u.coins=Math.max(0,u.coins-g);u.skills[t.skill]=Math.max(0,(u.skills[t.skill]||0)-x);
+ if(Math.floor(u.skills[t.skill]/100)<b)u.coins=Math.max(0,u.coins-25);
+ t.status='pending';t.gain=t.xpg=0;u.retry=(u.retry||[]).filter(x=>!(x.title==t.title&&x.kind=='done'));save();toast('Даалгавар буцаж гарлаа.');render();
+}
+function againTask(id){
+ const u=U(),t=(u.tasks[todayK()]||[]).find(x=>x.id==id);if(!t)return;u.retry=u.retry||[];
+ if(u.retry.some(x=>x.title==t.title)){u.retry=u.retry.filter(x=>x.title!=t.title);toast('Маргааш дахин гарахгүй.')}
+ else{queueAgain(u,t,'done');toast('Маргааш дахин гарна.')}
+ save();render();
+}
+function queueAgain(u,t,kind){
+ u.retry=u.retry||[];if(u.retry.some(x=>x.title==t.title))return;
+ u.retry.push({cat:t.cat,skill:t.skill,title:t.title,light:t.light,diff:t.diff,mult:t.mult,start:t.start,end:t.end,src:t.src,from:todayK(),kind});
+}
+function queueRetry(u,t,d){
+ u.missed=u.missed||[];u.retry=u.retry||[];
+ u.missed.unshift({title:t.title,skill:t.skill,light:t.light,date:d,hid:t.hid||''});u.missed=u.missed.slice(0,30);
+ if(t.hid||t.custom||u.retry.some(x=>x.title==t.title))return;
+ u.retry.push({cat:t.cat,skill:t.skill,title:t.title,light:t.light,diff:t.diff,mult:t.mult,start:t.start,end:t.end,src:t.src,from:d,kind:'failed'});
+}
+function failTask(u,t,d){
+ closeNotif(t);t.status='failed';queueRetry(u,t,d);
+ if(t.light){log(u,'Хөнгөн даалгавар алдсан (шийтгэлгүй): '+t.title);return}
+ const p=pickPun(u.punLevel,u.email+t.id);
+ u.pun.unshift({id:uid(),pid:p.id,level:p.level,text:p.text,cat:p.cat,block:p.block||0,done:false,from:t.src=='self'?'system':t.src,date:d,why:t.title});
+ log(u,'Алдсан: '+t.title+(t.stake?' (барьцаа '+t.stake+' алдсан)':'')+' → шийтгэл #'+p.id);
+}
+const liveN={};
+function syncNotifs(u){
+ const ids=(u.tasks[todayK()]||[]).filter(t=>t.status=='pending').map(t=>t.id);
+ try{if(window.AndroidBridge&&AndroidBridge.syncNotifications)AndroidBridge.syncNotifications(JSON.stringify(ids))}catch(e){}
+ try{if(swReg&&swReg.getNotifications)swReg.getNotifications().then(l=>l.forEach(n=>{if(!ids.includes(n.tag))n.close()})).catch(()=>{})}catch(e){}
+ for(const id in liveN){if(!ids.includes(id)){liveN[id].forEach(n=>{try{n.close()}catch(e){}});delete liveN[id]}}
+}
+function notify(t,title,body){
+ try{
+  if(window.AndroidBridge&&AndroidBridge.showNotification){AndroidBridge.showNotification(t.id,title,body);return}
+  if(window.AndroidBridge&&AndroidBridge.notify){AndroidBridge.notify(t.id,title,body);return}
+  const opt={body,tag:t.id,icon:'icon-192.png'};
+  if(swReg&&swReg.showNotification){swReg.showNotification(title,opt);return}
+  const n=new Notification(title,opt);
+  n.onclick=()=>{try{window.focus()}catch(e){}n.close()};
+  (liveN[t.id]=liveN[t.id]||[]).push(n);
+  const left=(mins(t.end)-nowM())*60000;setTimeout(()=>{try{n.close()}catch(e){}},Math.max(1000,left));
+ }catch(e){}
+}
+function closeNotif(t){
+ try{if(window.AndroidBridge&&AndroidBridge.cancelNotify)AndroidBridge.cancelNotify(t.id)}catch(e){}
+ if(swReg&&swReg.getNotifications)swReg.getNotifications({tag:t.id}).then(l=>l.forEach(n=>n.close())).catch(()=>{});
+ const l=liveN[t.id];
+ if(l&&l.length)l.forEach(n=>{try{n.close()}catch(e){}});
+ delete liveN[t.id];t.n1=t.n2=0;
+}
+function tick(){
+ const u=U();if(!u||!u.w)return;
+ const today=todayK();
+ for(const d in u.tasks)for(const t of u.tasks[d])if(t.status=='pending'&&winState(t,d)=='ended')failTask(u,t,d);
+ ensureDay(u);
+ if(u.later&&u.later.length){const dd=ensureDay(u);u.later.forEach(x=>dd.push(x));u.later=[]}
+ u.pun.forEach(p=>{if(p.block&&p.blockUntil&&!p.done&&Date.now()>=p.blockUntil){p.done=true;log(u,'Апп хориглол дууссан: '+p.block+' минут')}});
+ for(const g of u.debts)if(!g.paid&&!g.defaulted&&Date.now()>g.due){
+  g.defaulted=true;u.punLevel=Math.min(10,u.punLevel+1);log(u,'Зээлийн хугацаа хэтэрсэн. Шийтгэлийн түвшин '+u.punLevel);toast('ЗЭЭЛИЙН ХУГАЦАА ХЭТЭРЛЭЭ. Шийтгэлийн түвшин +1');
+  if(g.cosigner)inbox(g.cosigner,'info',u.name+' '+g.amt+' зоосны зээлээ төлж чадсангүй. Та түүний өрийг төлж болно.');
+ }
+ if(u.ownedBy&&!u.debts.some(g=>!g.paid)){inbox(u.ownedBy,'free',u.name+' бүх өрөө төлж чөлөөлөгдлөө.');u.ownedBy=null;log(u,'Боолчлол дууссан: бүх өр төлөгдсөн');toast('Та чөлөөлөгдлөө. Бүх өр төлөгдсөн.')}
+ if(u.settings.notif&&(window.AndroidBridge||(window.Notification&&Notification.permission=='granted'))){
+  for(const t of u.tasks[today]||[]){
+   if(t.status!='pending'){if(t.n1||t.n2)closeNotif(t);continue}
+   if(t.src!='self')continue;const n=nowM();
+   if(n>=mins(t.start)&&n<mins(t.end)&&!t.n1){t.n1=1;notify(t,'ANOMOS · '+t.skill,t.title+' ('+t.end+' хүртэл)')}
+   if(n>=mins(t.end)-15&&n<mins(t.end)&&!t.n2){t.n2=1;notify(t,'ANOMOS · 15 минут үлдлээ',t.title)}
+  }
+ }
+ syncNotifs(u);
+ save();
+}
+
+function stakeTask(id){
+ const u=U(),t=u.tasks[todayK()].find(x=>x.id==id),amt=Math.floor(+$('#st'+id).value),br=$('#br'+id).checked;
+ if(!(amt>0))return toast('Барьцааны дүнгээ оруулна уу.');
+ if(br){
+  if(!$('#sg'+id).checked)return toast('Гэрээнд гарын үсэг зурна уу.');
+  const cs=$('#cs'+id).value,owe=Math.ceil(amt*1.1);
+  u.debts.push({id:uid(),amt:owe,due:Date.now()+48*3600*1000,defaulted:false,paid:false,cosigner:cs,why:'"'+t.title+'" даалгаврын зээл'});
+  if(cs)inbox(cs,'info',u.name+' '+owe+' зоосны зээлийн гэрээ байгуулж, таныг батлан даагчаар тэмдэглэлээ. Та түүний өрийг төлж болно.');
+  log(u,'Зээлийн гэрээ байгуулсан: '+owe+' зоос');
+ }else{if(amt>u.coins)return toast('Зоос хүрэлцэхгүй. Зээлж үзэх үү?');u.coins-=amt}
+ t.stake=amt;save();toast('Барьцаа тавигдлаа: '+amt+' зоос');render();
+}
+function repay(id){const u=U(),g=u.debts.find(x=>x.id==id);if(u.coins<g.amt)return toast('Зоос хүрэлцэхгүй байна.');u.coins-=g.amt;g.paid=true;log(u,'Өр төлсөн: '+g.amt);save();render()}
+function repayFor(email,id){
+ const u=U(),f=P(email),g=f&&f.debts.find(x=>x.id==id);
+ if(!g)return toast('Энэ өр байхгүй болсон байна.');if(u.coins<g.amt)return toast('Зоос хүрэлцэхгүй байна.');
+ u.coins-=g.amt;inbox(email,'paid',u.name+' таны '+g.amt+' зоосны өрийг төлөв.',{debtId:id});
+ f.debts=f.debts.filter(x=>x.id!=id);log(u,f.name+'-ийн өрийг төлсөн: '+g.amt);save();render();
+}
+async function attachProof(id,input){
+ const file=input.files[0],u=U(),p=u.pun.find(x=>x.id===id);
+ if(!file||!p||p.done)return;
+ try{
+  const img=new Image(),url=URL.createObjectURL(file);
+  try{img.src=url;await img.decode()}finally{URL.revokeObjectURL(url)}
+  const scale=Math.min(1,768/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  p.proof=c.toDataURL('image/jpeg',.65);render();
+ }catch{toast('Зургийг уншиж чадсангүй. Дахин оролдоно уу.')}
+}
+async function punDone(id){
+ const u=U(),p=u.pun.find(x=>x.id===id);if(!p||p.done||!p.proof)return;
+ p.done=true;
+ try{await FB.saveState(u.email,u)}catch{p.done=false;return toast('Зураг хадгалагдсангүй. Хадгалах зайгаа шалгана уу.')}
+ toast('Зурган баталгаа хадгалагдлаа.');render();
+}
+function proofView(p){
+ const preview=p.proof&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.proof)?'<img alt="Шийтгэл гүйцэтгэсэн зураг" style="display:block;width:100%;max-height:300px;object-fit:contain;margin:10px 0;border-radius:12px" src="'+p.proof+'">':'';
+ if(p.done)return preview+'<span class="badge g">'+(preview?'Зураг хадгалагдсан':'Өмнө гүйцэтгэсэн')+'</span>';
+ const id=JSON.stringify(p.id).replace(/"/g,'&quot;');
+ return preview+'<label>Зурган баталгаа (хувийн мэдээлэл бүү оруулаарай)<input type="file" accept="image/*" onchange="attachProof('+id+',this)"></label>'+(preview?'<button onclick="punDone('+id+')">Зургаар баталгаажуулах</button>':'');
+}
+async function addFriend(){
+ const e=$('#fe').value.trim().toUpperCase().replace(/\s/g,''),u=U();
+ if(!e||e==u.email)return toast('Найзынхаа кодыг оруулна уу.');
+ const p=await FB.getProfile(e);if(!p)return toast('Ийм кодтой хэрэглэгч олдсонгүй.');
+ if(!u.friends.includes(e))u.friends.push(e);db.profiles[e]=p;watchFriend(e);
+ inbox(e,'friend',(u.name||'Хэн нэгэн')+' таныг найзаараа нэмлээ.');save();render();
+}
+function bondReq(email){inbox(email,'bond',U().name+' таныг боолоороо болгохыг хүсэж байна. Тэр таньд даалгавар, шийтгэл өгч чадна. Таны өр төлөгдөх эсвэл тэр чамайг суллах хүртэл үргэлжилнэ. Зөвшөөрвөл 50 зоосны боолчлолын өр нэмэгдэнэ.');toast('Хүсэлт илгээгдлээ.')}
+function bondAns(mid,ok){
+ const u=U(),m=u.inbox.find(x=>x.id==mid);m.type='info';m.text+=ok?'  [ЗӨВШӨӨРСӨН]':'  [ТАТГАЛЗСАН]';
+ if(ok&&!u.ownedBy){u.ownedBy=m.from;watchFriend(m.from);u.debts.push({id:uid(),amt:50,due:Date.now()+72*3600*1000,defaulted:false,paid:false,cosigner:'',why:'Боолчлолын өр · '+nameOf(m.from)});inbox(m.from,'bond_ok',u.name+' хүсэлтийг зөвшөөрлөө.');log(u,nameOf(m.from)+'-д боолчлогдсон')}
+ save();render();
+}
+function release(email){const u=U();u.ownerOf=u.ownerOf.filter(e=>e!=email);inbox(email,'release',u.name+' таныг сулласан.');log(u,nameOf(email)+'-ийг суллав');save();render()}
+function assignTask(email){
+ const k=email.replace(/\W/g,'_'),title=$('#at'+k).value.trim(),light=$('#al'+k).checked;
+ if(!title)return toast('Даалгавраа бичнэ үү.');
+ inbox(email,'task',U().name+' танд даалгавар өглөө: '+title,{task:{id:uid(),cat:'Өгсөн',skill:'Дуулгавар',title,light,diff:light?1:2,start:'00:00',end:'23:59',stake:0,status:'pending',src:U().email}});
+ toast('Даалгавар илгээгдлээ.');
+}
+function assignPun(email){
+ const k=email.replace(/\W/g,'_'),lv=+$('#lv'+k).value,p=pickPun(lv,email+Date.now());
+ inbox(email,'pun',U().name+' танд шийтгэл өглөө: '+p.text,{pun:{id:uid(),pid:p.id,level:p.level,text:p.text,cat:p.cat,block:p.block||0,done:false,from:U().email,date:todayK(),why:U().name+' өгсөн'}});
+ toast('Шийтгэл илгээгдлээ: #'+p.id);
+}
+
+/* ---------- views ---------- */
+function quizView(u){
+ const n=QS.length,s=quizStep,head='<div class="eyebrow">ANOMOS</div>',bar='<div class="prog"><i style="width:'+Math.round(s/(n+1)*100)+'%"></i></div>';
+ if(s==0)return head+'<h1>Тавтай морил</h1><p class="m" style="font-size:14px;color:#bbb">Anomos бол даалгавраа биелүүлбэл шагнал авч, биелүүлээгүй бол шийтгэл хүлээдэг апп. Бүртгэл шаардлагагүй. Нэрээ бичээд '+n+' богино асуултад хариулаарай. Хариулт чинь өдөр бүрийн даалгаврыг тохируулна. Ойролцоогоор 1 минут.</p><div class="c"><div class="eyebrow">Таны нэр</div><input id="nm" placeholder="Нэрээ бичнэ үү" oninput="quizName=this.value" value="'+esc(quizName==null?u.name:quizName)+'"></div><button class="wide" onclick="quizNext()">Эхлэх</button>';
+ if(s<=n){const i=s-1;return head+bar+'<div class="m" style="margin-top:8px">'+s+' / '+n+'</div><h2 style="font-size:30px;line-height:1.2;margin:26px 0 10px">'+QS[i][0]+'</h2><div class="scale big">'+[1,2,3,4,5].map(v=>'<label><input type="radio" name="q'+i+'" value="'+v+'"'+(quizAns[i]==v?' checked':'')+' onchange="pickAns('+i+','+v+')"><span>'+v+'</span></label>').join('')+'</div><div class="m" style="display:flex;justify-content:space-between"><span>Огт нийцэхгүй</span><span>Бүрэн нийцнэ</span></div><button class="o" style="margin-top:22px" onclick="quizBack()">Буцах</button>'}
+ return head+bar+'<h1>Бэлэн боллоо</h1><p class="m" style="font-size:14px;color:#bbb">'+esc(quizName||u.name)+', таны өдрийн даалгавар гарахад бэлэн боллоо.</p><button class="wide" onclick="doQuiz()">Даалгавраа гаргах</button><button class="o" onclick="quizBack()">Буцах</button>';
+}
+function quizNext(){const nm=(quizName==null?$('#nm').value:quizName).trim();if(!nm)return toast('Нэрээ бичнэ үү.');quizName=nm;quizStep=1;render()}
+function pickAns(i,v){quizAns[i]=v;setTimeout(()=>{quizStep=i+2;render();scrollTo(0,0)},220)}
+function quizBack(){quizStep=Math.max(0,quizStep-1);render()}
+function doQuiz(){
+ const nm=(quizName==null?$('#nm').value:quizName).trim();if(!nm)return toast('Нэрээ бичнэ үү.');
+ const a=[];for(let i=0;i<QS.length;i++){const r=document.querySelector('input[name=q'+i+']:checked');const v=r?+r.value:quizAns[i];if(!v)return toast((i+1)+'-р асуултад хариулна уу.');a.push(v)}
+ const u=U();u.name=nm;u.answers=a;u.w=calcW(a);delete u.tasks[todayK()];quizAns=[];quizName=null;quizStep=0;save();render();
+}
+function taskCard(u,t,d,i){
+ const w=winState(t,d),m=t.mult||1,coins=Math.floor(CNV[t.diff]*m),xp=Math.floor(XPV[t.diff]*m),pun=!t.light;
+ const st=t.status=='done'?'<span class="badge g">Биелсэн</span>':t.status=='failed'?'<span class="badge g">Алдсан</span>':w=='open'?'<span class="badge">Одоо · '+leftTxt(Math.max(0,mins(t.end)-nowM()))+' үлдсэн</span>':w=='upcoming'?'<span class="badge g">'+t.start+'-д эхэлнэ</span>':'<span class="badge g">Хугацаа дууссан</span>';
+ const ic=k=>'<svg class="ico" viewBox="0 0 24 24">'+IC[k]+'</svg>';
+ let risk;
+ if(t.status=='done')risk='';
+ else if(t.status=='failed')risk=pun?'<div class="safe">'+ic('pen')+'Шийтгэл өгөгдсөн. Шийтгэл табаас харна уу.</div>':'<div class="safe">'+ic('light')+'Шийтгэлгүй өнгөрлөө.</div>';
+ else risk=pun?'<div class="risk">'+ic('pen')+'АЛДВАЛ: '+u.punLevel+'-р түвшний шийтгэл'+(t.stake?' + '+t.stake+' зоос алдана':'')+'</div>':'<div class="safe">'+ic('light')+'Алдсан ч шийтгэлгүй'+(t.stake?' (барьцаа '+t.stake+' зоос алдана)':'')+'</div>';
+ let h='<div class="c '+(pun?'pun':'soft')+' '+(t.status=='done'?'done':t.status=='failed'?'bad':'')+'" style="animation-delay:'+i*70+'ms"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><span class="tag">'+t.cat+'</span><span class="tag">'+t.skill+'</span>'+(t.retry?'<span class="tag">'+(t.kind=='done'?'Өмнө биелүүлсэн':'Өмнө алдсан')+'</span>':'')+'</div>'+st+'</div>'+
+ '<div class="t">'+esc(t.title)+'</div><div class="m">'+t.start+' – '+t.end+'  ·  +'+coins+' зоос  ·  +'+xp+' XP'+(t.src!='self'?'  ·  '+esc(nameOf(t.src))+' өгсөн':'')+(t.mult?'  ·  дадал (½ шагнал)':'')+'</div>'+
+ (t.stake?'<div class="m">Барьцаа: '+t.stake+' зоос (хожвол +'+Math.floor(t.stake*1.5)+')</div>':'')+risk;
+ if(t.status=='pending'&&w=='open')h+='<button style="margin-top:12px" onclick="completeTask(\''+t.id+'\')">Хийж дууслаа</button>';
+ if(t.status=='pending'&&!t.stake&&t.src=='self'&&w!='ended')h+=stakeForm(u,t);
+ if(t.custom&&t.status=='pending'&&!t.stake)h+='<button class="o" style="padding:6px 14px" onclick="delTask(\''+t.id+'\')">Устгах</button>';
+ return h+'</div>';
+}
+
+
+
+
+const DN=['Ня','Да','Мя','Лх','Пү','Ба','Бя'],DORD=[1,2,3,4,5,6,0];
+function habitTask(x){return{id:uid(),hid:x.id,custom:1,cat:'Миний даалгавар',skill:x.skill,title:x.title,light:x.light,diff:x.diff,mult:.5,start:x.start,end:x.end,stake:0,status:'pending',src:'self'}}
+const hm=m=>p2(Math.floor(m/60))+':'+p2(m%60);
+function toggleAdd(){
+ addOpen=!addOpen;addErr='';
+ if(addOpen){const n=nowM(),s=Math.min(n,23*60+30);af.start=hm(s);af.end=hm(Math.min(s+120,23*60+59))}
+ render();if(addOpen)scrollTo(0,0);
+}
+function addFail(m){addErr=m;toast(m);render();scrollTo(0,0)}
+function toggleDay(i){af.days=af.days.includes(i)?af.days.filter(x=>x!=i):af.days.concat(i)}
+function addBar(u){
+ let h='<button class="wide" onclick="toggleAdd()">'+(addOpen?'Хаах':'+ Өөрийн даалгавар нэмэх')+'</button>';
+ if(!addOpen)return h;
+ const sk=af.skill||SKILLS[0];
+ const opts=[...new Set(T.map(t=>t[0]))].map(c=>'<optgroup label="'+c+'">'+T.filter(t=>t[0]==c).map(t=>'<option'+(t[1]==sk?' selected':'')+'>'+t[1]+'</option>').join('')+'</optgroup>').join('');
+ const md=[['once','Өнөөдөр нэг удаа'],['daily','Өдөр бүр'],['days','Сонгосон гаргууд']];
+ h+='<div class="c" style="margin-top:12px"><div class="eyebrow">Өөрийн даалгавар</div><input placeholder="Даалгаврын нэр" value="'+esc(af.title)+'" oninput="af.title=this.value">'+
+ '<select onchange="af.mode=this.value;render()">'+md.map(m=>'<option value="'+m[0]+'"'+(af.mode==m[0]?' selected':'')+'>'+m[1]+'</option>').join('')+'</select>'+
+ (af.mode=='days'?'<div class="days">'+DORD.map(i=>'<label><input type="checkbox" '+(af.days.includes(i)?'checked':'')+' onchange="toggleDay('+i+')"><span>'+DN[i]+'</span></label>').join('')+'</div>':'')+
+ '<div class="row"><input type="time" value="'+af.start+'" onchange="af.start=this.value"><input type="time" value="'+af.end+'" onchange="af.end=this.value"></div>'+
+ '<select onchange="af.skill=this.value">'+opts+'</select>'+
+ '<select onchange="af.diff=+this.value">'+[[1,'Хөнгөн'],[2,'Дунд'],[3,'Хүнд']].map(d=>'<option value="'+d[0]+'"'+(af.diff==d[0]?' selected':'')+'>'+d[1]+'</option>').join('')+'</select>'+
+ '<label><input type="checkbox" '+(af.pun?'checked':'')+' onchange="af.pun=this.checked">Шийтгэлтэй (алдвал шийтгэл авна)</label>'+
+ '<div class="m">Өөрийн даалгавар хагас шагнал (½ зоос, ½ XP) өгнө. Дуусах цаг эхлэх цагаас хойш байх ёстой.</div>'+
+ (addErr?'<div class="risk" style="margin-top:10px">'+esc(addErr)+'</div>':'')+'<button onclick="addTask()">Нэмэх</button><button class="o" onclick="toggleAdd()">Болих</button></div>';
+ if(u.habits.length)h+='<div class="c soft"><div class="eyebrow">Миний байнгын даалгавар</div>'+u.habits.map(x=>'<div style="margin-top:10px"><b>'+esc(x.title)+'</b> <span class="tag">'+(x.light?'шийтгэлгүй':'шийтгэлтэй')+'</span><div class="m">'+(x.days.length==7?'Өдөр бүр':DORD.filter(i=>x.days.includes(i)).map(i=>DN[i]).join(' '))+'  ·  '+x.start+'–'+x.end+'</div><button class="o" style="padding:6px 14px" onclick="delHabit(\''+x.id+'\')">Устгах</button></div>').join('')+'</div>';
+ return h;
+}
+function addTask(){
+ const u=U(),f=af,title=(f.title||'').trim(),skill=f.skill||SKILLS[0];
+ let s=f.start,e=f.end;
+ if(!title)return addFail('Даалгаврын нэрээ бичнэ үү.');
+ if(!s||!e)return addFail('Эхлэх болон дуусах цагаа сонгоно уу.');
+ if(mins(e)<=mins(s))return addFail('Дуусах цаг эхлэх цагаас хойш байх ёстой.');
+ const day=ensureDay(u),wd=new Date().getDay();let note='';
+ if(f.mode=='once'){
+  if(nowM()>=mins(e)){s=hm(Math.min(nowM(),23*60+58));e='23:59';note='Сонгосон цонх өнгөрсөн тул одооноос 23:59 хүртэл болголоо. '}
+  else if(nowM()>mins(s)){s=hm(nowM())}
+  const t=habitTask({id:'',title,skill,light:!f.pun,diff:+f.diff,start:s,end:e});delete t.hid;day.push(t);
+ }else{
+  const days=f.mode=='daily'?[0,1,2,3,4,5,6]:f.days;
+  if(!days.length)return addFail('Дор хаяж нэг өдөр сонгоно уу.');
+  if(u.habits.length>=6)return addFail('Хамгийн ихдээ 6 байнгын даалгавар нэмнэ.');
+  const x={id:uid(),title,skill,days,start:s,end:e,diff:+f.diff,light:!f.pun};u.habits.push(x);
+  if(days.includes(wd)&&nowM()<mins(e))day.push(habitTask(x));else if(days.includes(wd))note='Өнөөдрийн цонх өнгөрсөн тул дараагийн тохирох өдрөөс эхэлнэ. ';
+ }
+ af.title='';addOpen=false;addErr='';save();render();scrollTo(0,0);toast(note+'Даалгавар нэмэгдлээ.');
+}
+function delTask(id){const u=U(),d=todayK();(u.tasks[d]||[]).filter(t=>t.id==id).forEach(closeNotif);u.tasks[d]=u.tasks[d].filter(t=>t.id!=id);save();render()}
+function delHabit(id){const u=U();u.habits=u.habits.filter(x=>x.id!=id);const d=todayK();if(u.tasks[d])u.tasks[d]=u.tasks[d].filter(t=>!(t.hid==id&&t.status=='pending'&&!t.stake));save();render()}
+function toggleHelp(){const u=U();u.settings.showHelp=!helpOn(u);save();render()}
+function setHelp(on){U().settings.showHelp=on;save()}
+function leftTxt(m){return m>=60?Math.floor(m/60)+'ц '+(m%60)+'м':m+'м'}
+function focusCard(u,ts,d){
+ const live=ts.filter(t=>t.status=='pending');
+ if(!live.length&&ts.some(t=>t.status=='done'))return '<div class="c inv" style="margin-top:14px"><b>Өнөөдрийн бүх даалгавар дууслаа. Сайн ажиллалаа!</b><div class="m">Маргааш шинэ даалгавар хүлээж байна.</div></div>';
+ const open=live.filter(t=>winState(t,d)=='open').sort((a,b)=>mins(a.end)-mins(b.end))[0];
+ if(open)return '<div class="c" style="margin-top:14px;border-color:#fff"><div class="eyebrow">Одоо хийх</div><div class="t">'+esc(open.title)+'</div><div class="m">Дуусахад '+leftTxt(Math.max(0,mins(open.end)-nowM()))+' үлдсэн  ·  '+(open.light?'шийтгэлгүй':'шийтгэлтэй')+'</div><button style="margin-top:10px" onclick="completeTask(\''+open.id+'\')">Хийж дууслаа</button></div>';
+ const nx=live.filter(t=>winState(t,d)=='upcoming').sort((a,b)=>mins(a.start)-mins(b.start))[0];
+ if(nx)return '<div class="c" style="margin-top:14px"><div class="eyebrow">Дараагийн даалгавар</div><div class="t">'+esc(nx.title)+'</div><div class="m">'+nx.start+'-д эхэлнэ  ·  '+leftTxt(Math.max(0,mins(nx.start)-nowM()))+'-ын дараа</div></div>';
+ return '';
+}
+function todayView(u){
+ const d=todayK(),ts=ensureDay(u).slice().sort((a,b)=>mins(a.start)-mins(b.start)),done=ts.filter(t=>t.status=='done').length,C=2*Math.PI*36,open=u.pun.filter(p=>!p.done).length;
+ const A=ts.filter(t=>!t.light&&t.status=='pending'),B=ts.filter(t=>t.light&&t.status=='pending'),dn=ts.filter(t=>t.status=='done'),ms=(u.missed||[]).filter(x=>x.light).slice(0,6);let n=0;
+ let h=addBar(u)+blockBanner(u)+'<div class="hero"><div><div class="eyebrow">'+dateLabel()+'</div><h1>Сайн уу,<br>'+esc(u.name)+'</h1></div><div class="ring"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="'+(C*done/ts.length)+' '+C+'"/></svg><b class="serif">'+done+'/'+ts.length+'</b></div></div>'+
+ focusCard(u,ts,d)+'<div class="legend"><span class="chip solid">'+svg('pen').replace('<svg','<svg style="width:12px;height:12px;vertical-align:-2px;margin-right:4px"')+'Шийтгэлтэй: алдвал шийтгэл авна</span><span class="chip">'+svg('light').replace('<svg','<svg style="width:12px;height:12px;vertical-align:-2px;margin-right:4px"')+'Шийтгэлгүй: хөнгөн</span></div>';
+ if(open)h+='<div class="c inv" style="margin-top:14px"><b>'+open+' шийтгэл хүлээгдэж байна.</b> <span class="m">Шийтгэл табаас харна уу.</span></div>';
+ if(A.length)h+='<div class="sec"><b>Шийтгэлтэй · '+A.length+'</b><i></i></div>'+A.map(t=>taskCard(u,t,d,n++)).join('');
+ if(B.length||ms.length)h+='<div class="sec soft"><b>Шийтгэлгүй · '+B.length+'</b><i></i></div>'+B.map(t=>taskCard(u,t,d,n++)).join('');
+ if(dn.length)h+='<div class="sec soft"><b>Биелсэн · '+dn.length+'</b><i></i></div><button class="o" onclick="toggleDone()">'+(showDone?'Жагсаалтыг хаах':'Биелсэн даалгаврыг харах')+'</button>'+(showDone?dn.map(t=>'<div class="c soft" style="margin-top:10px"><b>'+esc(t.title)+'</b><div class="m">'+esc(t.skill)+'  ·  +'+(t.gain||0)+' зоос</div><button class="o" style="padding:6px 14px" onclick="reopenTask(\''+t.id+'\')">Буцаах</button><button class="o" style="padding:6px 14px" onclick="againTask(\''+t.id+'\')">'+((u.retry||[]).some(r=>r.title==t.title)?'Маргааш гарна · болих':'Маргааш дахин гаргах')+'</button></div>').join(''):'');
+ if(ms.length)h+='<div class="c soft"><div class="eyebrow">Алдсан даалгавар · шийтгэлгүй</div>'+ms.map(x=>{const back=(u.retry||[]).some(r=>r.title==x.title)?'маргааш дахин гарна':ts.some(t=>t.title==x.title&&t.retry)?'өнөөдөр дахин гарсан':'';return '<div class="m" style="margin-top:9px;color:#ccc">'+esc(x.title)+'<br><span class="tag">'+esc(x.skill)+'</span> '+x.date+(back?' · '+back:'')+'</div>'}).join('')+'<div class="m" style="margin-top:10px">Эдгээрийн төлөө шийтгэл авахгүй.</div></div>';
+ return h;
+}
+function explainCard(){
+ const b=(n,t,x)=>'<div class="c"><span class="tag">'+n+'</span><div class="t">'+t+'</div><div class="m" style="font-size:13px;color:#ccc">'+x+'</div></div>';
+ return b('1','Барьцаа','Даалгавар дээр өөрийн зоосоо «тавьж» өөрийгөө хариуцлагатай болгоно. Ялбал тавьсан зоос буцаж, дээр нь 50% нэмэгдэнэ. Алдвал тавьсан зоос алдагдана. Өөрийн зоосоор барьцаалахад гэрээ шаардлагагүй.')+
+ b('2','Гэрээ','Зоос хүрэхгүй үед эсвэл зээлээр барьцаалахыг хүсвэл гэрээ байгуулна. Гэрээнд зээлийн дүн, 10% шимтгэл, 48 цагийн хугацаа, мөн сонгосон найз батлан даагчаар орно. Гарын үсэг зурсны дараа зээл өр болж бүртгэгдэнэ.')+
+ b('3','Өр','Гэрээний дагуу буцааж төлөх зоос. Энэ хэсгийн «Төлөх» товчоор төлнө. Хугацаа хэтэрвэл шийтгэлийн түвшин нэг шатаар ахина (өр бүрд нэг удаа). Батлан даагч найз чинь таны өмнөөс төлж болно.')+
+ '<div class="c soft"><div class="eyebrow">Жишээ</div><div class="m" style="font-size:13px;color:#ccc;margin-top:6px">20 зоос зээлж барьцаалав → 22 зоос төлөх өр үүснэ.<br>Ялвал: 30 зоос авч, 22-г өрөнд төлнө. Цэвэр +8 зоос, мөн даалгаврын шагнал.<br>Алдвал: 20 барьцаа алдагдаж, 22 зоосны өр үлдэнэ. Хугацаандаа төлөөгүй бол шийтгэлийн түвшин +1.</div></div>';
+}
+function stakeHint(id){
+ const a=Math.floor(+$('#st'+id).value)||0,br=$('#br'+id).checked,ct=$('#ct'+id);
+ if(ct)ct.style.display=br?'block':'none';
+ $('#hint'+id).textContent=!a?'':br?'Та '+a+' зоос зээлнэ. 48 цагийн дотор '+Math.ceil(a*1.1)+' зоос төлнө. Ялвал '+Math.floor(a*1.5)+' зоос авна. Алдвал барьцаа алдагдаж өр үлдэнэ.':'Хэтэвчээс '+a+' зоос хасагдана. Ялвал '+Math.floor(a*1.5)+' зоос буцаж ирнэ. Алдвал барьцаа алдагдана.';
+}
+function stakeForm(u,t){
+ const o=u.friends.map(e=>'<option value="'+e+'">'+esc(nameOf(e))+'</option>').join('');
+ return '<details><summary>Барьцаа тавих · гэрээ хийх</summary>'+
+ (helpOn(u)?'<div class="m" style="margin:8px 0">Барьцаа: зоосоо тавьж ялбал 50% нэмж авна, алдвал алдана.</div>':'')+
+ '<input id="st'+t.id+'" type="number" min="1" placeholder="Барьцааны дүн (зоос)" oninput="stakeHint(\''+t.id+'\')">'+
+ '<label><input type="checkbox" id="br'+t.id+'" onchange="stakeHint(\''+t.id+'\')">Зээлээр барьцаалах (гэрээ шаардлагатай)</label>'+
+ '<div id="hint'+t.id+'" class="m" style="margin:6px 0"></div>'+
+ '<div id="ct'+t.id+'" style="display:none"><div class="c soft" style="padding:12px"><div class="eyebrow">Зээлийн гэрээ</div><div class="m" style="margin-top:6px">Би энэ даалгавар дээр барьцаалахын тулд виртуал зоос зээлнэ. Зээл дээр 10% шимтгэл нэмж 48 цагийн дотор төлнө. Төлж чадахгүй бол шийтгэлийн түвшин нэг шатаар ахина.</div></div>'+
+ '<select id="cs'+t.id+'"><option value="">Батлан даагч: байхгүй (дангаар)</option>'+o+'</select>'+
+ '<label><input type="checkbox" id="sg'+t.id+'">Би энэ гэрээнд гарын үсэг зурлаа</label></div>'+
+ '<button onclick="stakeTask(\''+t.id+'\')">Барьцаа тавих</button></details>';
+}
+function dayLabel(dk){const t=todayK();if(dk==t)return 'Өнөөдөр';const y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');if(dk==y)return 'Өчигдөр';const p=dk.split('-');return +p[1]+'-р сарын '+ +p[2]}
+function setHF(f){histFilter=f;render()}
+function toggleLog(){showLog=!showLog;render()}
+function histView(u){
+ const dk=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-CA'),days=Object.keys(u.tasks).sort().reverse();
+ const all=days.flatMap(d=>u.tasks[d]);
+ const done=all.filter(t=>t.status=='done').length,fail=all.filter(t=>t.status=='failed').length,rate=done+fail?Math.round(done/(done+fail)*100):0;
+ const dd=d=>(u.tasks[d]||[]).some(t=>t.status=='done');let streak=0,n=dd(dk(0))?0:1;while(n<400&&dd(dk(n))){streak++;n++}
+ const wk=[6,5,4,3,2,1,0].map(i=>{const d=new Date(Date.now()-i*864e5),ts=u.tasks[dk(i)]||[];return{l:WD[d.getDay()],dn:ts.filter(t=>t.status=='done').length,fl:ts.filter(t=>t.status=='failed').length}});
+ const mx=Math.max(1,...wk.map(x=>x.dn+x.fl));
+ let h='<h2>Түүх</h2><div class="tiles"><div class="tile"><b>'+done+'</b><span>БИЕЛСЭН</span></div><div class="tile"><b>'+rate+'%</b><span>БИЕЛЭЛТ</span></div><div class="tile"><b>'+streak+'</b><span>ЦУВАА (ӨДӨР)</span></div></div>'+
+ '<div class="c"><div class="eyebrow">Сүүлийн 7 хоног</div><div class="chart">'+wk.map(x=>'<div class="col"><div class="stack" style="height:70px"><i class="f" style="height:'+(x.fl/mx*100)+'%"></i><i class="d" style="height:'+(x.dn/mx*100)+'%"></i></div><span>'+x.l+'</span><b>'+x.dn+'/'+(x.dn+x.fl)+'</b></div>').join('')+'</div><div class="m" style="margin-top:8px">Цагаан: биелсэн  ·  Тасархай: алдсан</div></div>'+
+ '<div class="fl">'+[['all','Бүгд'],['done','Биелсэн'],['failed','Алдсан']].map(f=>'<button class="'+(histFilter==f[0]?'':'o')+'" onclick="setHF(\''+f[0]+'\')">'+f[1]+'</button>').join('')+'</div>';
+ let shown=0;
+ days.slice(0,14).forEach((d,di)=>{
+  const ts=u.tasks[d].filter(t=>histFilter=='all'||t.status==histFilter);if(!ts.length)return;shown++;
+  const a=u.tasks[d].filter(t=>t.status=='done').length,b=u.tasks[d].filter(t=>t.status=='failed').length;
+  h+='<div class="c" style="padding:6px 16px"><div style="display:flex;justify-content:space-between;padding:10px 0"><b>'+dayLabel(d)+'</b><span class="m">✓ '+a+'  ·  ✕ '+b+'</span></div>'+
+  ts.map(t=>{
+   const back=di<2&&(u.retry||[]).some(r=>r.title==t.title)?' · маргааш дахин гарна':'';
+   const info=t.status=='done'?'+'+(t.gain||0)+' зоос'+back:t.status=='failed'?(t.light?'шийтгэлгүй өнгөрсөн':'шийтгэл өгөгдсөн')+back:'хүлээгдэж байна';
+   return '<div class="hrow"><div class="mk '+(t.status=='done'?'d':t.status=='failed'?'f':'')+'">'+(t.status=='done'?'✓':t.status=='failed'?'✕':'○')+'</div><div><div style="font-weight:700">'+esc(t.title)+'</div><div class="m">'+esc(t.skill)+'  ·  '+(t.light?'шийтгэлгүй':'шийтгэлтэй')+'  ·  '+info+'</div></div></div>';
+  }).join('')+'</div>';
+ });
+ if(!shown)h+='<p class="m">Энд харуулах түүх алга.</p>';
+ h+='<button class="o" onclick="toggleLog()">'+(showLog?'Бүртгэлийг хаах':'Үйл явдлын бүртгэл')+'</button>'+(showLog?'<div class="m" style="margin-top:10px">'+(u.log.map(esc).join('<br>')||'Хоосон.')+'</div>':'');
+ return h;
+}
+function walletView(u){
+ let h='<h2>Хэтэвч</h2><div class="c"><div class="eyebrow">Үлдэгдэл</div><h1>'+u.coins+' <span style="font-size:20px">зоос</span></h1><div class="m">Виртуал зоос, бодит мөнгөн үнэ цэнэгүй. Шийтгэлийн түвшин '+u.punLevel+' / 10</div></div><h2>Гэрээ, өр, барьцаа</h2><button class="o" onclick="toggleHelp()">'+(helpOn(u)?'Тайлбарыг нуух':'Тайлбарыг харуулах')+'</button>'+(helpOn(u)?explainCard():'')+'<h2>Миний гэрээ ба өр</h2>';
+ const ds=u.debts.slice().reverse();
+ h+=ds.length?ds.map(g=>'<div class="c '+(g.paid?'done':'')+'"><span class="tag">'+(g.why.startsWith('Боолчлолын')?'Боолчлолын өр':'Зээлийн гэрээ')+'</span><br><b>'+g.amt+' зоос</b><div class="m">'+esc(g.why)+'</div><div class="m">Батлан даагч: '+(g.cosigner?esc(nameOf(g.cosigner)):'байхгүй')+'  ·  '+(g.paid?'ТӨЛӨГДСӨН':g.defaulted?'ХУГАЦАА ХЭТЭРСЭН':fmtDT(g.due)+'-ийн дотор')+'</div>'+(g.paid?'':'<button onclick="repay(\''+g.id+'\')">Төлөх</button>')+'</div>').join(''):'<p class="m">Одоогоор гэрээ байхгүй.</p>';
+ return h;
+}
+function skillsView(u){
+ const cats=[...new Set(T.map(t=>t[0]))],X=s=>u.skills[s]||0,lv=s=>Math.floor(X(s)/100);
+ const catXP=c=>T.filter(t=>t[0]==c).reduce((a,t)=>a+X(t[1]),0),tot=SKILLS.reduce((a,s)=>a+X(s),0),unl=SKILLS.filter(s=>lv(s)>=1).length,treeLv=SKILLS.reduce((a,s)=>a+lv(s),0);
+ const sorted=cats.slice().sort((a,b)=>catXP(b)-catXP(a)),mx=Math.max(1,catXP(sorted[0]));
+ let h='<h2>Чадварын мод</h2><div class="tiles"><div class="tile"><b>'+tot+'</b><span>НИЙТ XP</span></div><div class="tile"><b>'+unl+'/'+SKILLS.length+'</b><span>НЭЭГДСЭН</span></div><div class="tile"><b>'+(tot?sorted[0]:'—')+'</b><span>ХҮЧТЭЙ САЛБАР</span></div></div>'+
+ '<div class="c bars"><div class="eyebrow">Салбарын хүч</div>'+sorted.map(c=>'<div class="r1"><span>'+c+'</span><div class="prog"><i style="width:'+Math.round(catXP(c)/mx*100)+'%"></i></div><b>'+catXP(c)+'</b></div>').join('')+'</div>'+
+ '<p class="m">100 XP бүрд чадвар нэг түвшин ахиж, +25 зоос олгоно. Цагаан гэрэлтэж буй мөчир нь нээгдсэн чадвар.</p>'+
+ '<div class="tree"><div class="trunk"></div><div class="root"><b class="serif">Би</b><span>'+treeLv+' ТҮВШИН</span></div>'+
+ cats.map((c,i)=>'<div class="branch '+(i%2?'r':'l')+'"><div class="bh">'+c+'<span>'+Math.floor(catXP(c)/100)+'</span></div><div class="twigs">'+T.filter(t=>t[0]==c).map(t=>{const x=X(t[1]);return '<div class="nd '+(lv(t[1])>=1?'on':x>0?'mid':'')+'"><span>'+t[1]+'</span><em>'+lv(t[1])+'</em><div class="prog"><i style="width:'+x%100+'%"></i></div></div>'}).join('')+'</div></div>').join('')+'</div>';
+ return h;
+}
+function crewView(u){
+ u.inbox.forEach(m=>m.read=true);
+ let h='<h2>Найзууд</h2><div class="c"><div class="eyebrow">Таны код</div><div class="code">'+u.email+'</div><div class="m">Бүх өгөгдөл зөвхөн энэ төхөөрөмж дээр хадгалагддаг тул найз чинь энэ утсан дээр өөрийн профайлтай байх ёстой (Тохиргоо → Шинэ профайл нэмэх). Найз урих шаардлагагүй.</div></div>'+
+ '<div class="c"><input id="fe" placeholder="Найзын код"><button onclick="addFriend()">Найз нэмэх</button></div>';
+ if(u.ownedBy)h+='<div class="c inv"><b>Та '+esc(nameOf(u.ownedBy))+'-д боолчлогдсон.</b><br><span class="m">Бүх өрөө төлөх эсвэл эзэн чинь суллах үед чөлөөлөгдөнө.</span></div>';
+ h+='<h2>Ирсэн зурвас</h2>'+(u.inbox.length?u.inbox.slice(0,15).map(m=>'<div class="c"><span class="m">'+fmtDT(m.t)+'</span><br>'+esc(m.text)+(m.type=='bond'?'<br><button onclick="bondAns(\''+m.id+'\',true)">Зөвшөөрөх</button><button class="o" onclick="bondAns(\''+m.id+'\',false)">Татгалзах</button>':'')+'</div>').join(''):'<p class="m">Хоосон.</p>');
+ h+='<h2>Жагсаалт</h2>';
+ h+=u.friends.length?u.friends.map(e=>{
+  const f=P(e)||{name:e,debts:[],ownedBy:''},k=e.replace(/\W/g,'_'),mine=u.ownerOf.includes(e);
+  let s='<div class="c"><b>'+esc(f.name||e)+'</b> <span class="m">'+esc(e)+'</span>';
+  (f.debts||[]).forEach(g=>s+='<div class="m" style="margin-top:6px">Өр '+g.amt+' зоос <button class="o" style="padding:6px 12px" onclick="repayFor(\''+e+'\',\''+g.id+'\')">Өмнөөс нь төлөх</button></div>');
+  if(mine){
+   s+='<div style="margin-top:10px"><span class="tag">ТАНЫ БООЛ</span></div><input id="at'+k+'" placeholder="Өгөх даалгавар"><label><input type="checkbox" id="al'+k+'">Хөнгөн (шийтгэлгүй)</label><button onclick="assignTask(\''+e+'\')">Даалгавар өгөх</button>'+
+   '<select id="lv'+k+'">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<option value="'+n+'">Шийтгэлийн '+n+'-р түвшин</option>').join('')+'</select><button onclick="assignPun(\''+e+'\')">Шийтгэл өгөх</button><button class="o" onclick="release(\''+e+'\')">Суллах</button>';
+  }else if(!f.ownedBy)s+='<br><button class="o" onclick="bondReq(\''+e+'\')">Боол болгох хүсэлт</button>';
+  return s+'</div>';
+ }).join(''):'<p class="m">Найз нэмээгүй байна.</p>';
+ return h;
+}
+function penView(u){
+ return '<h2>Шийтгэл</h2><div class="c"><div class="eyebrow">Түвшин</div><h1>'+u.punLevel+' <span style="font-size:20px">/ 10</span></h1><div class="prog"><i style="width:'+u.punLevel*10+'%"></i></div><span class="m">Нийт 1000 шийтгэл (түвшин бүрд 100). Хөнгөн даалгавар шийтгэл авчрахгүй.</span></div>'+
+ (u.pun.length?u.pun.map(p=>'<div class="c '+(p.done?'done':'')+'"><span class="tag">#'+p.pid+'</span><span class="tag">'+esc(p.cat)+'</span><span class="tag">'+p.level+'-р түвшин</span>'+(p.block?'<span class="tag">Апп хориглол</span>':'')+'<div class="t">'+esc(p.text)+'</div><div class="m">'+esc(p.why)+'  ·  '+esc(p.date)+'</div>'+(p.block?blockView(p):proofView(p))+'</div>').join(''):'<p class="m">Шийтгэл алга. Ингээд үргэлжлүүлээрэй.</p>')+
+ '<p class="m">'+(window.AndroidBridge?'Апп хориглол Android дээр бодитоор ажиллана.':'Апп хориглох шийтгэл Android апп (APK) дээр бодитоор ажиллана. Вэб хувилбар дээр шударгаар сахина.')+'</p>';
+}
+function msLeft(ms){return leftTxt(Math.max(1,Math.ceil(ms/60000)))}
+function blockView(p){
+ if(p.done)return '<span class="badge g">Хориглол дууссан</span>';
+ if(p.blockUntil)return '<div class="risk" style="margin-top:10px">Хориглол идэвхтэй · '+msLeft(p.blockUntil-Date.now())+' үлдсэн</div>';
+ return '<div class="m" style="margin:8px 0">'+(window.AndroidBridge?'Сонгосон апп-уудыг '+p.block+' минут бодитоор хориглоно.':'Энэ хугацаанд сонгосон апп-уудыг нээхгүй байна уу.')+'</div><button onclick="startBlock(\''+p.id+'\')">Хориглолтыг эхлүүлэх ('+p.block+' мин)</button>';
+}
+function startBlock(id){
+ const u=U(),p=u.pun.find(x=>x.id==id);if(!p||p.done||p.blockUntil)return;
+ if(window.AndroidBridge){
+  if(!AndroidBridge.isAccessibilityEnabled()){toast('Эхлээд Тохиргоо → Хориглох апп-уудаас хандалтын зөвшөөрлийг өгнө үү.');tab='set';render();return}
+  if(!(u.blockApps||[]).length){toast('Тохиргоо → Хориглох апп-уудаас апп сонгоно уу.');tab='set';render();return}
+  AndroidBridge.startBlock(JSON.stringify(u.blockApps),p.block);
+ }
+ p.blockUntil=Date.now()+p.block*60000;log(u,'Апп хориглол эхэлсэн: '+p.block+' минут');save();render();
+}
+function blockBanner(u){const p=(u.pun||[]).find(x=>x.block&&x.blockUntil&&!x.done);return p?'<div class="c inv" style="margin-top:12px"><b>Апп хориглол идэвхтэй</b> · '+msLeft(p.blockUntil-Date.now())+' үлдсэн</div>':''}
+function toggleApps(){showApps=!showApps;render()}
+function toggleBlockApp(pkg,on){const u=U();u.blockApps=(u.blockApps||[]).filter(x=>x!=pkg);if(on)u.blockApps.push(pkg);save()}
+function appsCard(u){
+ if(!window.AndroidBridge)return '<div class="c"><div class="eyebrow">Хориглох апп-ууд</div><div class="m" style="margin-top:6px">Бусад апп-ыг бодитоор хориглох нь зөвхөн Android апп (APK) дээр ажиллана. Вэб хувилбар дээр шийтгэл шударга байдалд тулна.</div></div>';
+ const on=AndroidBridge.isAccessibilityEnabled();
+ let h='<div class="c"><div class="eyebrow">Хориглох апп-ууд</div><div class="m" style="margin:8px 0">Хориглолтыг ажиллуулахын тулд Android-ийн «Хандалт» (Accessibility) үйлчилгээ шаардлагатай. Энэ нь зөвхөн ямар апп нээгдсэнийг таньж, сонгосон апп-ыг хаахад ашиглагдана. Мессеж, нууц үг, дэлгэцийн агуулгыг уншихгүй, хаана ч илгээхгүй.</div><div class="m">Зөвшөөрөл: <b>'+(on?'идэвхтэй':'идэвхгүй')+'</b>  ·  Сонгосон: '+(u.blockApps||[]).length+'</div>'+(on?'':'<button onclick="AndroidBridge.openAccessibilitySettings()">Зөвшөөрөл өгөх</button>')+'<button class="o" onclick="toggleApps()">'+(showApps?'Жагсаалтыг хаах':'Апп сонгох')+'</button>';
+ if(showApps){let apps=[];try{apps=JSON.parse(AndroidBridge.getInstalledApps())}catch(e){}h+=apps.map(a=>'<label><input type="checkbox" '+((u.blockApps||[]).includes(a.pkg)?'checked':'')+' onchange="toggleBlockApp(\''+a.pkg+'\',this.checked)">'+esc(a.label)+'</label>').join('')}
+ return h+'</div>';
+}
+function loginView(){
+ const m=authMode,tabs=[['login','Нэвтрэх'],['register','Бүртгүүлэх']].map(x=>'<button class="'+(m==x[0]?'':'o')+'" onclick="authMode=\''+x[0]+'\';render()">'+x[1]+'</button>').join('');
+ return '<div class="eyebrow">ANOMOS</div><h1>Тавтай морил</h1><p class="m" style="font-size:14px;color:#bbb">Хувийн бүртгэлээрээ нэвтэрч өгөгдлөө хамгаалах эсвэл зочноор шууд эхлээрэй.</p><div class="c"><div>'+tabs+'</div>'+
+ (m=='register'?'<input id="an" placeholder="Нэр" autocomplete="name">':'')+
+ '<input id="au" placeholder="Нэвтрэх нэр (латин үсэг, тоо)" autocapitalize="none" autocomplete="username"><input id="ap" type="password" placeholder="Нууц үг (6+ тэмдэгт)" autocomplete="'+(m=='register'?'new-password':'current-password')+'">'+
+ (m=='register'?'<input id="ap2" type="password" placeholder="Нууц үгээ давтана уу" autocomplete="new-password">':'')+
+ '<button class="wide" onclick="'+(m=='register'?'doRegister()':'doLogin()')+'">'+(m=='register'?'Бүртгүүлэх':'Нэвтрэх')+'</button></div>'+
+ '<button class="o wide" onclick="FB.guest()">Зочноор үргэлжлүүлэх</button><p class="m">Бүртгэл болон өгөгдөл зөвхөн энэ төхөөрөмж дээр хадгалагдана. Нууц үг сэргээх боломжгүй тул нөөцлөлтөө үе үе хийж байгаарай.</p>';
+}
+async function doRegister(){try{if($('#ap').value!==$('#ap2').value)return toast('Нууц үг таарахгүй байна.');await FB.register($('#an').value,$('#au').value,$('#ap').value)}catch(e){toast(e.message)}}
+async function doLogin(){try{await FB.login($('#au').value,$('#ap').value)}catch(e){toast(e.message)}}
+function logout(){FB.logout()}
+async function linkAcct(){try{await FB.link(U().name,$('#ln').value,$('#lp').value)}catch(e){toast(e.message)}}
+async function changePass(){try{await FB.changePassword($('#po').value,$('#pn').value);$('#po').value='';$('#pn').value='';toast('Нууц үг солигдлоо.')}catch(e){toast(e.message)}}
+function exportBackup(){
+ const data=JSON.stringify(FB.exportData(db.session));
+ if(window.AndroidBridge&&AndroidBridge.shareText){AndroidBridge.shareText('Anomos нөөцлөлт',data);return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='anomos-backup-'+todayK()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Нөөцлөлт татагдлаа.');
+}
+function importBackup(inp){
+ const f=inp.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{FB.importData(db.session,String(r.result));toast('Сэргээгдлээ. Дахин ачаалж байна…');setTimeout(()=>location.reload(),900)}catch(e){toast('Нөөцлөлтийн файл буруу байна.')}};r.readAsText(f);
+}
+function shareApp(){
+ const web=/^https?:/.test(location.href),url=SHARE_URL.includes('YOUR_DOMAIN')&&web?location.href.split('#')[0]:SHARE_URL,text='Anomos: даалгавраа биелүүлбэл шагнал, биелүүлэхгүй бол шийтгэл. Туршаад үзээрэй!';
+ if(window.AndroidBridge&&AndroidBridge.shareText){AndroidBridge.shareText('Anomos',text+' '+url);return}
+ if(navigator.share){navigator.share({title:'Anomos',text,url}).catch(()=>{});return}
+ if(navigator.clipboard){navigator.clipboard.writeText(text+' '+url).then(()=>toast('Холбоос хуулагдлаа.'));return}
+ prompt('Холбоосоо хуулна уу:',url);
+}
+function installApp(){if(!installEv)return;installEv.prompt();installEv.userChoice.finally(()=>{installEv=null;render()})}
+const verNum=v=>String(v).split('.').map(n=>+n||0);
+const newer=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+function showUpdate(v){const e=document.getElementById('upd');if(!e)return;updateReady=true;e.innerHTML='<div class="c inv" style="margin:0"><b>Шинэ хувилбар'+(v?' '+esc(v):'')+' бэлэн</b><div class="m">Шинэчилсэн ч өгөгдөл хэвээр үлдэнэ.</div><button onclick="applyUpdate()">Шинэчлэх</button><button class="o" style="color:#000;border-color:#000" onclick="document.getElementById(\'upd\').style.display=\'none\'">Дараа</button></div>';e.style.display='block'}
+function applyUpdate(){if(swReg&&swReg.waiting){swReg.waiting.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),1500)}else location.reload()}
+function nativeVer(){try{if(window.AndroidBridge&&AndroidBridge.getAppVersion){const v=JSON.parse(AndroidBridge.getAppVersion());return v.name+' (код '+v.code+')'}}catch(e){}return''}
+function checkApk(j){
+ if(!window.AndroidBridge||!AndroidBridge.getAppVersion||!j.apk)return false;
+ let cur;try{cur=JSON.parse(AndroidBridge.getAppVersion())}catch(e){return false}
+ if((j.apkVersionCode||0)>cur.code){apkInfo=j;showApkUpdate(j);return true}
+ return false;
+}
+function showApkUpdate(j){const e=document.getElementById('upd2');if(!e)return;updateReady=true;e.innerHTML='<div class="c inv" style="margin:0"><b>Шинэ апп (APK) '+esc(j.version||'')+' бэлэн</b><div class="m">Апп дотроос татаж суулгана. Өгөгдөл хэвээр үлдэнэ.</div><button onclick="installApk()">Татаж суулгах</button><button class="o" style="color:#000;border-color:#000" onclick="document.getElementById(\'upd2\').style.display=\'none\'">Дараа</button></div>';e.style.display='block'}
+function installApk(){
+ if(!apkInfo||!window.AndroidBridge||!AndroidBridge.installUpdate)return;
+ const r=AndroidBridge.installUpdate(new URL(apkInfo.apk,location.href).href);
+ toast({permission:'«Үл мэдэгдэх апп суулгах» зөвшөөрлийг Anomos-д өгөөд буцаж ирээд дахин дарна уу.',downloading:'Татаж байна… дуусмагц суулгах цонх гарна.',rejected:'Энэ хаягаас шинэчлэх боломжгүй байна.'}[r]||('Төлөв: '+r));
+}
+window.onApkStatus=s=>toast({installing:'Суулгах цонх нээгдлээ.',error:'Татаж чадсангүй. Дахин оролдоно уу.'}[s]||s);
+async function checkRemote(){try{const r=await fetch('version.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();latestInfo=j;const a=checkApk(j);if(newer(j.version,APP_VERSION)){showUpdate(j.version);return j.version}return a?j.version:null}catch(e){}return null}
+async function checkUpdates(){if(swReg&&swReg.update){try{await swReg.update()}catch(e){}}return checkRemote()}
+const ERRK='anomos_errors_v1';
+function logErr(m){try{const a=JSON.parse(localStorage.getItem(ERRK)||'[]');a.unshift(fmtDT(Date.now())+'  '+String(m).slice(0,300));localStorage.setItem(ERRK,JSON.stringify(a.slice(0,20)))}catch(e){}}
+window.addEventListener('error',e=>logErr((e.message||'алдаа')+(e.lineno?' @'+e.lineno:'')));
+window.addEventListener('unhandledrejection',e=>logErr('promise: '+((e.reason&&e.reason.message)||e.reason)));
+function diagText(){
+ const B=window.AndroidBridge,has=k=>B&&typeof B[k]!=='undefined'?'тийм':'үгүй';
+ const mode=B?'Android апп':(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'Суулгасан вэб (PWA)':'Хөтөч');
+ let errs=[];try{errs=JSON.parse(localStorage.getItem(ERRK)||'[]')}catch(e){}
+ return ['Anomos '+APP_VERSION,'Горим: '+mode,'Хаяг: '+location.protocol+'//'+(location.host||'(файл)'),
+  'Bridge: showNotification='+has('showNotification')+', syncNotifications='+has('syncNotifications')+', startBlock='+has('startBlock')+', shareText='+has('shareText'),
+  'Notification: '+(window.Notification?Notification.permission:'байхгүй')+', service worker: '+(swReg?'бүртгэгдсэн':'үгүй'),
+  'Төхөөрөмж: '+navigator.userAgent,'Алдаа ('+errs.length+'):'].concat(errs.length?errs:['(байхгүй)']).join('\n');
+}
+function copyDiag(){const t=diagText();if(window.AndroidBridge&&AndroidBridge.shareText){AndroidBridge.shareText('Anomos оношилгоо',t);return}if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('Хуулагдлаа. Надад илгээнэ үү.'),()=>prompt('Хуулна уу:',t))}else prompt('Хуулна уу:',t)}
+function clearDiag(){localStorage.removeItem(ERRK);render()}
+async function checkUpdate(){toast('Шалгаж байна…');const v=await checkUpdates();if(!v&&!updateReady)toast('Та хамгийн сүүлийн хувилбар '+APP_VERSION+'-ийг ашиглаж байна.')}
+function setView(u){
+ const s=u.settings,web=/^https?:/.test(location.href);
+ const acct=u.acct?'<div class="c"><div class="eyebrow">Хувийн бүртгэл</div><div style="margin:8px 0"><b>'+esc(u.acct)+'</b></div><input id="po" type="password" placeholder="Одоогийн нууц үг" autocomplete="current-password"><input id="pn" type="password" placeholder="Шинэ нууц үг (6+)" autocomplete="new-password"><button onclick="changePass()">Нууц үг солих</button><button class="o" onclick="logout()">Гарах</button></div>'
+  :'<div class="c"><div class="eyebrow">Зочин горим</div><div class="m" style="margin:8px 0">Хувийн бүртгэл үүсгэвэл өгөгдөл тань нууц үгээр хамгаалагдана. Одоогийн өгөгдөл хэвээр үлдэнэ.</div><input id="ln" placeholder="Нэвтрэх нэр" autocapitalize="none"><input id="lp" type="password" placeholder="Нууц үг (6+)" autocomplete="new-password"><button onclick="linkAcct()">Бүртгэл үүсгэх</button><button class="o" onclick="logout()">Гарах</button></div>';
+ return '<h2>Тохиргоо</h2>'+acct+
+ '<div class="c"><div class="eyebrow">Нэр</div><input id="sn" value="'+esc(u.name)+'"><button onclick="saveProf()">Хадгалах</button></div>'+
+ '<div class="c"><div class="eyebrow">Өдрийн цагийн хуваарь</div>'+s.slots.map((x,i)=>'<div class="m" style="margin-top:8px">'+(i+1)+'-р даалгавар</div><div class="row"><input type="time" id="s'+i+'a" value="'+x[0]+'"><input type="time" id="s'+i+'b" value="'+x[1]+'"></div>').join('')+'<button onclick="saveSlots()">Хуваарь хадгалах (маргаашаас)</button></div>'+
+ '<div class="c"><label><input type="checkbox" '+(s.notif?'checked':'')+' onchange="setNotif(this.checked)">Мэдэгдэл авах</label><label><input type="checkbox" '+(s.preview?'checked':'')+' onchange="setPrev(this.checked)">Туршилтын горим (цагийн хязгаарыг үл хэрэгсэнэ)</label><label><input type="checkbox" '+(helpOn(u)?'checked':'')+' onchange="setHelp(this.checked)">Гэрээ, өр, барьцааны тайлбарыг харуулах</label></div>'+
+ appsCard(u)+
+ '<div class="c"><div class="eyebrow">Нөөцлөлт</div><div class="m" style="margin:8px 0">Өгөгдөл зөвхөн энэ төхөөрөмж дээр хадгалагддаг. Утсаа солих, хөтчөө цэвэрлэхийн өмнө нөөцөлж аваарай.</div><button onclick="exportBackup()">Өгөгдөл татах</button><label style="margin-top:10px">Нөөцлөлтөөс сэргээх<input type="file" accept="application/json,.json" onchange="importBackup(this)"></label></div>'+
+ '<div class="c"><div class="eyebrow">Түгээх</div><div class="m" style="margin:8px 0">Найз нөхөддөө Anomos-ыг түгээгээрэй.</div><button onclick="shareApp()">Найздаа түгээх</button>'+(!window.AndroidBridge&&latestInfo&&latestInfo.apk?'<a href="'+esc(new URL(latestInfo.apk,location.href).href)+'" style="text-decoration:none"><button class="o" type="button">Android апп (APK) татах</button></a>':'')+(installEv?'<button class="o" onclick="installApp()">Утсанд суулгах</button>':'')+(web&&!installEv?'<div class="m" style="margin-top:8px">Суулгах: хөтчийн цэс → «Нүүр дэлгэцэнд нэмэх» (iPhone: Хуваалцах → Нүүр дэлгэцэнд нэмэх).</div>':'')+'</div>'+
+ '<div class="c"><div class="eyebrow">Хувилбар</div><div style="margin:6px 0"><b>Anomos '+APP_VERSION+'</b></div>'+(nativeVer()?'<div class="m">Апп (APK): '+esc(nativeVer())+'</div>':'')+CHANGELOG.map(c=>'<div class="m"><b>'+c[0]+'</b><br>'+c[1].map(esc).join('<br>')+'</div>').join('')+'<button class="o" onclick="checkUpdate()">Шинэчлэлт шалгах</button></div>'+
+ '<div class="c"><div class="eyebrow">Оношилгоо</div><pre style="white-space:pre-wrap;word-break:break-word;font-size:11px;color:#bbb;margin:8px 0">'+esc(diagText())+'</pre><button onclick="copyDiag()">Хуулах / илгээх</button><button class="o" onclick="clearDiag()">Алдааг цэвэрлэх</button></div>'+
+ '<div class="c"><button class="o" onclick="retake()">Асуулгыг дахин бөглөх</button><button class="o" onclick="delAcc()">Бүх өгөгдлөө устгах</button></div>'+
+ '<p class="m">Зоос нь зөвхөн виртуал, бодит мөнгөн үнэ цэнэгүй. Таны найзын код: '+u.email+'</p>';
+}
+function saveProf(){const u=U();u.name=$('#sn').value.trim()||u.name;save();toast('Хадгалагдлаа');render()}
+function saveSlots(){const u=U();u.settings.slots=[0,1,2,3].map(i=>[$('#s'+i+'a').value,$('#s'+i+'b').value]);save();toast('Хуваарь хадгалагдлаа')}
+function setNotif(on){const u=U();if(!on){u.settings.notif=false;save();return}
+ FB.enablePush(u.email).then(t=>{u.settings.notif=!!t;if(!t)toast('Мэдэгдэл боломжгүй эсвэл зөвшөөрөөгүй байна.');save();render()}).catch(e=>toast(e.message))}
+function setPrev(on){U().settings.preview=on;save()}
+function retake(){U().w=null;quizAns=[];quizName=null;quizStep=0;save();render()}
+function delAcc(){if(confirm('Бүх өгөгдлөө устгах уу?'))FB.deleteAccount(db.session).then(()=>location.reload()).catch(e=>toast(e.message))}
+
+function render(){
+ $('#off').style.display='none';
+ const a=$('#app');
+ if(!ready){a.innerHTML='<div class="eyebrow">ANOMOS</div><h1>Холбогдож байна…</h1>';return}
+ if(needLogin&&!U()){a.innerHTML=loginView();return}
+ if(authFail||!U()){a.innerHTML='<div class="eyebrow">ANOMOS</div><h1>Алдаа</h1><p class="m">Алдаа: '+esc(authFail||'тодорхойгүй')+'</p>';return}
+ const u=U();
+ if(!u.w||!u.name){a.innerHTML=quizView(u);return}
+ tick();
+ const un=u.inbox.filter(m=>!m.read).length;
+ const V={today:todayView,hist:histView,wallet:walletView,skills:skillsView,crew:crewView,pen:penView,set:setView}[tab](u);
+ a.innerHTML='<div class="top"><span class="serif" style="font-size:26px;line-height:1">Anomos</span><span style="display:flex;gap:8px;align-items:center"><span class="chip">'+u.coins+' зоос  ·  Түвшин '+u.punLevel+'</span><button class="'+(tab=='set'?'':'o')+'" style="padding:7px 9px;margin:0" onclick="tab=\'set\';render();scrollTo(0,0)">'+svg('set')+'</button></span></div>'+V+
+ '<nav>'+[['today','Өнөөдөр'],['hist','Түүх'],['wallet','Хэтэвч'],['skills','Чадвар'],['crew','Найз'+(un?' ('+un+')':'')],['pen','Шийтгэл']].map(x=>'<button class="'+(tab==x[0]?'on':'')+'" onclick="tab=\''+x[0]+'\';render();scrollTo(0,0)">'+svg(x[0])+x[1]+'</button>').join('')+'</nav>';
+}
+window.addEventListener('online',render);window.addEventListener('offline',render);
+setInterval(()=>{const f=document.activeElement;if(f&&['INPUT','SELECT'].includes(f.tagName))return;if(document.querySelector('details[open]'))return;if(!U()||!U().w||!U().name||addOpen)return;render()},30000);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ const hadCtl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.register('sw.js').then(r=>{
+  swReg=r;
+  const onNew=w=>w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate()});
+  if(r.waiting&&navigator.serviceWorker.controller)showUpdate();
+  r.addEventListener('updatefound',()=>{if(r.installing)onNew(r.installing)});
+ }).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloading)return;reloading=true;location.reload()});
+}
+if(/^https?:$/.test(location.protocol)){setTimeout(checkRemote,3000);setInterval(checkUpdates,30*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdates()})}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;if(tab=='set')softRender()});
+window.addEventListener('appinstalled',()=>{installEv=null});
+render();
+
+</script>
+
+<script>
+(function(){
+const K='duty_local_v1',AK='anomos_accounts_v1',SK='anomos_session_v1';
+const L=()=>JSON.parse(localStorage.getItem(K)||'{"users":{},"profiles":{},"inbox":{}}');
+const S=d=>localStorage.setItem(K,JSON.stringify(d));
+const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const gen=()=>{const a=new Uint8Array(8);(window.crypto||window.msCrypto).getRandomValues(a);return Array.from(a,x=>A[x%32]).join('')};
+const idg=()=>Math.random().toString(36).slice(2,10);
+function sha256(ascii){
+ function rr(v,a){return(v>>>a)|(v<<(32-a))}
+ var mp=Math.pow,mw=mp(2,32),i,j,result='',words=[],bl=ascii.length*8;
+ var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,comp={};
+ for(var c=2;pc<64;c++){if(!comp[c]){for(i=0;i<313;i+=c)comp[i]=c;hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0}}
+ ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+ for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return;words[i>>2]|=j<<((3-i)%4)*8}
+ words[words.length]=((bl/mw)|0);words[words.length]=bl;
+ for(j=0;j<words.length;){
+  var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+  for(i=0;i<64;i++){
+   var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+   var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+   var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+   hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;
+  }
+  for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0;
+ }
+ for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16)}
+ return result;
+}
+const u8=s=>unescape(encodeURIComponent(s));
+const pwh=(salt,pw)=>{let x=sha256(u8(salt+pw));for(let i=0;i<1500;i++)x=sha256(x+salt);return x};
+const acc=()=>JSON.parse(localStorage.getItem(AK)||'{}'),setAcc=a=>localStorage.setItem(AK,JSON.stringify(a));
+const ses=()=>JSON.parse(localStorage.getItem(SK)||'null'),setSes=s=>localStorage.setItem(SK,JSON.stringify(s));
+const norm=u=>String(u||'').trim().toLowerCase();
+function check(name,user,pw){
+ if(!String(name).trim())throw new Error('Нэрээ бичнэ үү.');
+ if(!/^[a-z0-9._-]{3,24}$/.test(user))throw new Error('Нэвтрэх нэр 3–24 тэмдэгт: латин үсэг, тоо, . _ -');
+ if(String(pw).length<6)throw new Error('Нууц үг 6-аас дээш тэмдэгттэй байх ёстой.');
+ if(acc()[user])throw new Error('Энэ нэвтрэх нэр бүртгэлтэй байна.');
+}
+window.FB={
+ sha256,
+ loadState:async c=>{const d=L();return d.users[c]?JSON.parse(d.users[c]):null},
+ saveState:async(c,st)=>{const d=L();d.users[c]=JSON.stringify(st);S(d)},
+ saveProfile:async(c,p)=>{const d=L();d.profiles[c]=p;S(d)},
+ getProfile:async c=>L().profiles[c]||null,
+ watchProfile:(c,cb)=>{let last='';const f=()=>{const p=L().profiles[c]||null,j=JSON.stringify(p);if(j!==last){last=j;cb(c,p)}};f();setInterval(f,2000)},
+ send:async(to,msg)=>{const d=L();(d.inbox[to]=d.inbox[to]||[]).push(Object.assign({},msg,{t:Date.now(),_id:idg()}));S(d)},
+ watchInbox:(c,cb)=>{const f=()=>(L().inbox[c]||[]).forEach(m=>cb(m._id,m));f();setInterval(f,2000)},
+ ackInbox:async(c,id)=>{const d=L();d.inbox[c]=(d.inbox[c]||[]).filter(m=>m._id!==id);S(d)},
+ async enablePush(){if(window.AndroidBridge)return'android';if(!window.Notification)return null;return(await Notification.requestPermission())==='granted'?'local':null},
+ register:async(name,user,pw)=>{user=norm(user);check(name,user,pw);const a=acc(),salt=gen();a[user]={salt,hash:pwh(salt,pw),code:gen(),name:String(name).trim()};setAcc(a);setSes({type:'acct',user});location.reload()},
+ login:async(user,pw)=>{user=norm(user);const a=acc()[user];if(!a||a.hash!==pwh(a.salt,String(pw)))throw new Error('Нэвтрэх нэр эсвэл нууц үг буруу байна.');setSes({type:'acct',user});location.reload()},
+ guest:()=>{const d=L();if(!d.cur){d.cur=gen();S(d)}setSes({type:'guest',code:d.cur});location.reload()},
+ logout:()=>{localStorage.removeItem(SK);location.reload()},
+ link:async(name,user,pw)=>{user=norm(user);check(name||'Хэрэглэгч',user,pw);const s=ses();if(!s||s.type!=='guest')throw new Error('Зочин горимд л холбох боломжтой.');const a=acc(),salt=gen();a[user]={salt,hash:pwh(salt,pw),code:s.code,name:String(name||'').trim()};setAcc(a);setSes({type:'acct',user});location.reload()},
+ changePassword:async(o,n)=>{const s=ses(),a=acc(),x=s&&a[s.user];if(!x)throw new Error('Бүртгэлд нэвтрээгүй байна.');if(x.hash!==pwh(x.salt,String(o)))throw new Error('Одоогийн нууц үг буруу байна.');if(String(n).length<6)throw new Error('Шинэ нууц үг 6-аас дээш тэмдэгттэй байх ёстой.');x.salt=gen();x.hash=pwh(x.salt,String(n));setAcc(a)},
+ async deleteAccount(c){const d=L();delete d.users[c];delete d.profiles[c];delete d.inbox[c];if(d.cur===c)delete d.cur;S(d);const s=ses(),a=acc();if(s&&s.type==='acct'){delete a[s.user];setAcc(a)}localStorage.removeItem(SK)},
+ exportData:c=>{const d=L();return{app:'anomos',version:(typeof APP_VERSION!=='undefined'?APP_VERSION:''),exported:Date.now(),state:d.users[c]?JSON.parse(d.users[c]):null,profile:d.profiles[c]||null}},
+ importData:(c,json)=>{const o=JSON.parse(json);if(!o||o.app!=='anomos'||!o.state)throw new Error('bad');const d=L();o.state.email=c;d.users[c]=JSON.stringify(o.state);S(d)}
+};
+const s=ses();
+if(s&&s.type==='acct'){const a=acc()[s.user];if(a)window.onAuthChange(a.code,a.name,s.user);else{localStorage.removeItem(SK);window.onNeedLogin()}}
+else if(s&&s.type==='guest')window.onAuthChange(s.code,'',null);
+else window.onNeedLogin();
+})();
+</script>
+</body></html>

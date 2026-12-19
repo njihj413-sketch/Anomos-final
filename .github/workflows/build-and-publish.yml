@@ -1,0 +1,98 @@
+name: Build and publish Anomos
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Set site URL (GitHub Pages)
+        run: |
+          OWNER=$(echo "$GITHUB_REPOSITORY_OWNER" | tr 'A-Z' 'a-z')
+          REPO="${GITHUB_REPOSITORY#*/}"
+          BASE="https://$OWNER.github.io/$REPO"
+          sed -i "s#https://YOUR_DOMAIN/anomos/index.html#$BASE/index.html#" android/app/build.gradle.kts
+          sed -i "s#https://YOUR_DOMAIN/anomos/#$BASE/#" web/index.html
+          cp web/index.html android/app/src/main/assets/index.html
+          echo "SITE_URL=$BASE/" >> "$GITHUB_ENV"
+
+      - name: Signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          SECRET_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/anomos.jks"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/anomos.jks" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$SECRET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$SECRET_KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$SECRET_KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            # Түлхүүр байхгүй бол нэг удаа үүсгээд репозиторид хадгална. Ингэснээр дараагийн APK бүр хуучин дээр нь шинэчлэгдэнэ.
+            if [ ! -f android/anomos.keystore ]; then
+              PASS=$(openssl rand -hex 12)
+              keytool -genkeypair -storetype JKS -keystore android/anomos.keystore -alias anomos \
+                -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Anomos"
+              echo "$PASS" > android/keystore.pass
+              git config user.name "github-actions"
+              git config user.email "github-actions@users.noreply.github.com"
+              git add android/anomos.keystore android/keystore.pass
+              git commit -m "Add APK signing key [skip ci]"
+              git push
+            fi
+            echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/android/anomos.keystore" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$(cat android/keystore.pass)" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=anomos" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$(cat android/keystore.pass)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK
+        run: gradle -p android assembleRelease
+
+      - name: Publish APK next to the web app
+        run: python3 tools/bump_version.py --attach-apk android/app/build/outputs/apk/release/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anomos-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anomos</string>
+    <string name="blocker_label">Anomos хориглогч</string>
+    <string name="blocker_desc">Шийтгэлийн үед таны сонгосон апп-уудыг түр хориглоно. Зөвхөн ямар апп нээгдсэнийг таньдаг. Дэлгэцийн агуулга, мессеж, нууц үгийг уншдаггүй, хаана ч илгээдэггүй.</string>
+</resources>
